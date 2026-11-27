@@ -25,6 +25,16 @@ const DAYWELL_CLIPS = [
 // Projects and media carried over from the old Framer site's Design Lab page, newest first.
 const projects: Project[] = [
   {
+    title: "Mimo",
+    link: { href: "/mimo", label: "Read the case study" },
+    media: [
+      { type: "image", src: "/media/work/mimo-1.webp", alt: "Mimo Today screen: Your morning is taken care of, 4 of 7 doses logged, with the painted butterfly" },
+      { type: "image", src: "/media/work/mimo-2.webp", alt: "Mimo reminder: A moment for your evening medication, with a round Taken stamp" },
+      { type: "image", src: "/media/work/mimo-3.webp", alt: "Mimo History calendar with a butterfly on each day, and My list with medication and vitamins" },
+      { type: "image", src: "/media/work/mimo-4.webp", alt: "Mimo Today in dark mode next to Settings, with reminders, theme and encrypted backup" },
+    ],
+  },
+  {
     title: "Daywell",
     media: DAYWELL_CLIPS.map(({ src, alt }) => ({ type: "video", src, alt })),
     window: {

@@ -96,7 +96,7 @@ function Table({ columns, rows, label }: { columns: string[]; rows: string[][]; 
 }
 
 export default function CaseStudy() {
-  return <main><div className="page-shell"><Header />
+  return <main><div className="page-shell"><Header crumb="Subsure" />
     <section className="cs-hero">
       <div className="cs-brand">
         <SubsureMark />

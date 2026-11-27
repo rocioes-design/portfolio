@@ -168,3 +168,17 @@
 
 /* Work and Sketches titles match Home and About: EB Garamond italic */
 .work-intro h1{color:#4a3f35;font:italic 400 clamp(36px,8vw,48px)/1.1 var(--font-garamond),Garamond,serif;letter-spacing:0}
+
+/* Breadcrumb on case studies: a quiet way back to Work, next to the name */
+/* It's a <nav>, so it undoes the main nav's tab styles (borders, uppercase, 60px cells) */
+.site-header .crumb{position:static;display:flex;align-items:baseline;gap:8px;margin-left:14px;padding-left:14px;border-left:1px solid var(--line-strong);border-right:0;font-weight:400;white-space:nowrap}
+.site-header .crumb a.crumb__back{display:inline-flex;gap:5px;align-items:baseline;min-width:0;height:auto;padding:0;border-left:0;color:var(--muted);font-size:var(--text-small);font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none;border-radius:4px;transition:color var(--dur-fast)}
+.identity__name{white-space:nowrap}
+.crumb__back span{display:inline-block;transition:transform var(--dur-fast) var(--ease)}
+.site-header .crumb a.crumb__back:hover{color:var(--ink)}
+.crumb__back:hover span{transform:translateX(-3px)}
+.crumb__back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.crumb__sep{color:var(--line-strong)}
+.crumb__here{color:var(--ink)}
+@media(max-width:700px){.crumb{margin-left:8px;padding-left:8px}.crumb__sep,.crumb__here{display:none}}
+@media(prefers-reduced-motion:reduce){.crumb__back span{transition:none}}

@@ -110,7 +110,7 @@ function PlayMark() {
 
 export default function WhetherPage() {
   return <main className={`wh ${nunito.variable}`}>
-    <div className="page-shell"><Header /></div>
+    <div className="page-shell"><Header crumb="Whether" /></div>
 
     {/* HERO: a sunny morning */}
     <section className="wh-panel wh-hero" aria-labelledby="wh-title">

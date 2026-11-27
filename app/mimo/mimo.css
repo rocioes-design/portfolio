@@ -1,0 +1,274 @@
+/* Mimo case study: calm paper pages like the app. Newsreader headings with a blue italic second line, Geist text.
+   Colors from the Mimo brand board (design/boards/Main.dc.html) and the dark boards. */
+.mi{--serif:var(--font-newsreader),"Newsreader",Georgia,serif;--sans:var(--font-geist),"Geist",system-ui,sans-serif;
+  --blue:#0D57B7;--paper:#F7F1E6;--milk:#FDFBF7;--cream:#FFFCF6;--peach:#FFD2B8;--peach-soft:#FFE2CB;--ink:#23242C;--grey:#5C5F6B;
+  --night:#1A1B21;--night-card:#2B2C35;--night-blue:#BFD3F7;--light-paper:#F1EDE6;--dark-orange:#B4410C;
+  background:var(--paper) url(/media/mimo/paper.webp) repeat;background-size:320px;color:var(--ink);font-family:var(--sans);overflow-x:clip}
+.mi h1,.mi h2,.mi h3{color:inherit;margin:0}
+.mi p{font-size:18px;line-height:1.6;margin:0 0 16px}
+.mi img{display:block;max-width:100%}
+.mi em{font-style:normal;color:var(--blue)}
+
+.mi-panel{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,10vw,136px) 0}
+.mi-wide{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.mi-kicker{font:500 13px/1.2 var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 20px!important}
+.mi-h1{font:400 clamp(52px,8.5vw,120px)/.98 var(--serif)!important;letter-spacing:-.03em;margin-bottom:28px!important}
+.mi-h2{font:400 clamp(36px,5vw,68px)/1.04 var(--serif)!important;letter-spacing:-.025em;max-width:14em;margin-bottom:28px!important}
+.mi-h1 em,.mi-h2 em,.mi-quote em,.mi-hero__tag em{display:inline-block}
+.mi-big{font:400 clamp(18px,1.55vw,21px)/1.6 var(--sans)!important;max-width:38em;color:#3A3C46}
+.mi-lead{font:400 clamp(26px,2.6vw,36px)/1.25 var(--serif)!important;letter-spacing:-.01em}
+.mi-note{font-size:16px!important;color:var(--grey);max-width:44em;margin-top:32px!important}
+
+/* Hero */
+.mi-hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(84vh,780px);display:flex;align-items:center;padding:96px 0 120px}
+/* The colour wash fades out before the section ends, so it never meets the next section in a hard line */
+.mi-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 80% at 85% 40%,rgba(255,210,184,.55),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(191,211,247,.45),transparent 70%);
+  -webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
+.mi-hero__inner{position:relative;z-index:2}
+.mi-hero h1{font:400 clamp(110px,21vw,300px)/.8 var(--serif);letter-spacing:-.04em;color:var(--blue);margin-left:-.04em}
+.mi-hero__tag{font:300 clamp(36px,5vw,72px)/1.05 var(--serif)!important;letter-spacing:-.02em;margin:28px 0 18px!important}
+.mi-hero__sub{font-size:clamp(18px,1.6vw,22px)!important;max-width:28em;color:#3A3C46}
+.mi-hero__fly{position:absolute;z-index:1;right:max(2vw,calc(50% - 600px));top:50%;width:clamp(240px,34vw,500px);translate:0 -50%;filter:drop-shadow(0 30px 30px rgba(13,87,183,.14));animation:mi-flutter 6s ease-in-out infinite;transform-origin:50% 60%}
+.mi-leaf{position:absolute;z-index:0;opacity:.85;pointer-events:none}
+.mi-leaf--1{width:clamp(48px,4.5vw,72px);left:max(16px,calc(50% - 680px));bottom:72px;rotate:18deg}
+.mi-leaf--2{width:clamp(36px,3.2vw,52px);right:31%;top:64px;rotate:-24deg;opacity:.6}
+.mi-leaf--3{width:clamp(44px,4vw,64px);right:max(16px,calc(50% - 660px));bottom:96px;rotate:-12deg}
+@keyframes mi-flutter{0%,100%{transform:translateY(0) rotate(-4deg) scaleX(1)}25%{transform:translateY(-10px) rotate(-1deg) scaleX(.94)}50%{transform:translateY(-18px) rotate(3deg) scaleX(1)}75%{transform:translateY(-8px) rotate(0) scaleX(.95)}}
+
+/* Logo: "mimo", the butterfly is the dot on the i */
+.mi-logo{display:inline-block;font-family:var(--serif);font-weight:300;line-height:1;letter-spacing:-.01em;color:var(--blue)}
+.mi-logo__i{position:relative;display:inline-block}
+/* Placement from the Main logo on design/boards/Logos.dc.html */
+.mi-logo__i img{position:absolute;left:.107em;top:-.184em;width:.44em;height:.44em;margin-left:-.22em;max-width:none!important}
+
+/* Meta */
+.mi-meta{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:40px 0 104px;display:grid;grid-template-columns:minmax(300px,1.15fr) 1.6fr;gap:clamp(40px,6vw,80px);align-items:start}
+/* The project facts sit on a paper note; every label and line of text sits on one 34px rule */
+.mi-meta__note{justify-self:start;width:min(100%,440px)}
+.mi-meta dl{margin:0}
+.mi-meta dt{font:500 11px/34px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.mi-meta dd{margin:0;font:500 16px/34px var(--sans)}
+.mi-meta dl>div+div dt{margin-top:0}
+
+/* Problem */
+.mi-peach{background:linear-gradient(180deg,#FFE9D8,#FFE2CB)}
+.mi-quote{font:300 clamp(44px,7vw,104px)/1 var(--serif)!important;letter-spacing:-.03em;max-width:11em;margin-bottom:48px!important}
+.mi-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+
+.mi-problem{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.mi-rules{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:clamp(32px,6vw,88px);align-items:center;margin-top:64px}
+
+/* Paper note: a ruled sheet torn from a spiral notebook, clipped onto blue and lilac paper (Rocio's reference) */
+.mi-note-paper{position:relative;margin:0;width:min(100%,420px);justify-self:center;padding:22px 26px 30px 14px}
+.mi-note-paper__back,.mi-note-paper__under{position:absolute;pointer-events:none}
+.mi-note-paper__back{inset:4px 30px 10px 0;background:#8FA8C8;rotate:-5deg;box-shadow:0 10px 24px rgba(35,36,44,.14)}
+.mi-note-paper__under{inset:26px 0 -4px 46px;background:#DCDFEC;rotate:3deg}
+.mi-note-paper__sheet{position:relative;padding:30px 26px 28px 46px;background:#F5F0E3;color:var(--ink);box-shadow:0 2px 3px rgba(35,36,44,.08),0 14px 28px rgba(35,36,44,.12);
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(92,104,128,.2) 33px 34px);background-position:0 30px;
+  -webkit-mask:radial-gradient(circle at 15px 50%,transparent 6.5px,#000 7px) 0 6px/100% 40px repeat-y;mask:radial-gradient(circle at 15px 50%,transparent 6.5px,#000 7px) 0 6px/100% 40px repeat-y}
+.mi-note-paper figcaption{font:500 12px/34px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.mi-note-paper ul{list-style:none;margin:0;padding:0}
+.mi-note-paper li{font:italic 400 24px/34px var(--serif);letter-spacing:-.005em}
+.mi-note-paper__clip{position:absolute;right:46px;top:-8px;width:26px;fill:none;stroke:#C68A6A;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(1px 2px 1.5px rgba(80,50,30,.3));rotate:6deg}
+.mi .mi-note-paper.tilt-r{rotate:2deg}.mi .mi-note-paper.tilt-l{rotate:-1.5deg}
+
+/* Research */
+.mi-research{background:linear-gradient(180deg,rgba(255,226,203,.35),transparent 40%)}
+.mi-stats{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:40px;margin:24px 0 8px}
+.mi-stats div{border-top:1.5px solid var(--ink);padding-top:16px}
+.mi-stats b{display:block;font:300 clamp(64px,8vw,112px)/.95 var(--serif);letter-spacing:-.03em;color:var(--blue);margin-bottom:10px}
+.mi-stats span{display:block;font-size:17px;line-height:1.45;color:#3A3C46;max-width:20em}
+.mi-bench{margin:56px 0 28px}
+.mi-bench h3{font:500 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+.mi-bench ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.mi-bench li{padding:10px 18px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px rgba(35,36,44,.08);font-size:15px}
+.mi-findings{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mi-findings h3{font:400 25px/1.15 var(--serif);margin-bottom:12px}
+.mi-findings p{font-size:15.5px!important;line-height:1.55!important;color:#3A3C46}
+.mi-findings .mi-findings__so{color:var(--ink);font-weight:500;margin-bottom:0!important}
+
+/* Principles: perforated stamp cards */
+.mi-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:8px 0 40px}
+.mi-principles article,.mi-findings article{position:relative;padding:32px 30px 26px;filter:drop-shadow(0 10px 16px rgba(35,36,44,.08));
+  -webkit-mask:radial-gradient(circle at 50% 0,transparent 5.6px,#000 6px) top/22px 100% repeat-x,radial-gradient(circle at 50% 100%,transparent 5.6px,#000 6px) bottom/22px 100% repeat-x,radial-gradient(circle at 0 50%,transparent 5.6px,#000 6px) left/100% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 5.6px,#000 6px) right/100% 22px repeat-y;-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle at 50% 0,transparent 5.6px,#000 6px) top/22px 100% repeat-x,radial-gradient(circle at 50% 100%,transparent 5.6px,#000 6px) bottom/22px 100% repeat-x,radial-gradient(circle at 0 50%,transparent 5.6px,#000 6px) left/100% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 5.6px,#000 6px) right/100% 22px repeat-y;mask-composite:intersect}
+.mi-principles__n{display:block;font:300 52px/1 var(--serif);color:var(--blue);margin-bottom:14px}
+.mi-principles h3{font:400 28px/1.15 var(--serif);margin-bottom:12px}
+.mi-principles p{font-size:16px!important;color:#3A3C46}
+.mi-voice{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px}
+.mi-voice>div{background:var(--cream);border-radius:24px;padding:22px 26px}
+.mi-voice h3{font:500 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.mi-voice ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:400 26px/1.25 var(--serif)}
+.mi-voice .is-never{background:transparent;border:1.5px dashed rgba(35,36,44,.2)}
+.mi-voice s{color:var(--grey);text-decoration-color:var(--dark-orange);text-decoration-thickness:2px}
+
+/* Today + the playable stamp */
+.mi-cream{background:rgba(255,252,246,.6)}
+.mi-split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.mi-split--rev{grid-template-columns:1fr 1.1fr}
+.mi-stamp{display:grid;gap:12px;max-width:420px;justify-self:center;width:100%}
+.mi-card{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:28px 26px;filter:drop-shadow(0 12px 22px rgba(35,36,44,.1));
+  -webkit-mask:radial-gradient(circle at 50% 0,transparent 5.6px,#000 6px) top/22px 100% repeat-x,radial-gradient(circle at 50% 100%,transparent 5.6px,#000 6px) bottom/22px 100% repeat-x,radial-gradient(circle at 0 50%,transparent 5.6px,#000 6px) left/100% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 5.6px,#000 6px) right/100% 22px repeat-y;-webkit-mask-composite:source-in;
+  mask:radial-gradient(circle at 50% 0,transparent 5.6px,#000 6px) top/22px 100% repeat-x,radial-gradient(circle at 50% 100%,transparent 5.6px,#000 6px) bottom/22px 100% repeat-x,radial-gradient(circle at 0 50%,transparent 5.6px,#000 6px) left/100% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 5.6px,#000 6px) right/100% 22px repeat-y;mask-composite:intersect}
+.mi-card__label{font-size:16px!important;color:var(--grey);margin:0 0 4px!important}
+.mi-card__count{font:300 64px/1 var(--serif)!important;white-space:nowrap;letter-spacing:-.02em;margin:0 0 18px!important}
+.mi-card__count span{display:inline-block;animation:mi-pop .45s cubic-bezier(.2,.9,.3,1.3)}
+.mi-card__fly{width:120px;rotate:-6deg}
+.mi-dots{display:flex;gap:7px}
+.mi-dots span{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);transition:background .3s}
+.mi-dots span.on{background:var(--ink)}
+.mi-row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.85);border-radius:28px;padding:16px 20px}
+.mi-row__check{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--blue);transition:background .3s,border-color .3s}
+.mi-row__check svg{width:18px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.is-taken .mi-row__check{background:var(--peach-soft);border-color:transparent}
+.mi-row__text{display:grid;gap:2px}
+.mi-row__text b{font:400 19px/1.3 var(--sans)}
+.mi-row__text small{font-size:15px;color:var(--blue)}
+.is-taken .mi-row__text small{color:var(--grey)}
+.mi-press{position:relative;justify-self:center;margin-top:22px;display:grid;place-items:center;width:160px;height:160px;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:transparent;font:inherit}
+.mi-press::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(13,87,183,.24);animation:mi-breathe 2.8s ease-in-out infinite}
+.mi-press[aria-pressed="true"]::before{opacity:0}
+.mi-press__disc{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 7px rgba(92,70,44,.14)) drop-shadow(0 1px 2px rgba(92,70,44,.1));transition:transform .16s cubic-bezier(.3,1.4,.5,1)}
+.mi-press:active .mi-press__disc{transform:scale(.94)}
+@keyframes mi-breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.55}}
+.mi-press:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.mi-press__text{position:relative;z-index:2;display:grid;gap:4px;text-align:center;transition:opacity .3s}
+.mi-press__text b{font:300 38px/1 var(--serif);letter-spacing:-.02em}
+.mi-press__text small{font-size:13px;color:var(--grey)}
+.mi-press__print{position:absolute;inset:20%;z-index:1;opacity:0;background:url(/media/mimo/butterfly-day.webp) center/contain no-repeat;
+  -webkit-mask:url(/media/mimo/ink-mask.png) center/cover;mask:url(/media/mimo/ink-mask.png) center/cover;transform:scale(1.5) rotate(-18deg)}
+.is-taken .mi-press__print{opacity:.95;transform:scale(1) rotate(-8deg);transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.is-taken .mi-press__text{opacity:.0}
+.mi-stamp__hint{text-align:center;font-size:14px!important;color:var(--grey);margin:6px 0 0!important}
+@keyframes mi-pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Phones */
+.mi-phone{position:relative;margin:0;border-radius:36px;overflow:hidden;background:var(--paper);aspect-ratio:780/1688;width:100%;
+  box-shadow:0 0 0 7px #23242C,0 26px 54px rgba(35,36,44,.22)}
+.mi-phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mi-phone__cam{position:absolute;left:50%;top:1.9%;width:3.4%;aspect-ratio:1;border-radius:50%;background:#0E0E12;translate:-50% 0;box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+.mi-phone.is-dark{background:#1A1B21;box-shadow:0 0 0 7px #050507,0 26px 54px rgba(0,0,0,.5)}
+.mi .tilt-l{rotate:-3deg}.mi .tilt-r{rotate:3deg}
+.mi-split>.mi-phone{max-width:340px;justify-self:center}
+.mi-screens{list-style:none;padding:0;width:min(1180px,calc(100% - 48px));margin:48px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.6vw,36px)}
+.mi-screens li{display:grid;gap:6px;text-align:center}
+.mi-screens li .mi-phone{margin-bottom:22px}
+.mi-screens .is-down{margin-top:48px}
+.mi-screens b{font:400 26px/1.1 var(--serif)}
+.mi-screens span{font-size:15px;color:var(--grey)}
+
+/* Reminder */
+.mi-blue{background:linear-gradient(180deg,#E4ECF8,#F1F4FB)}
+
+/* People */
+.mi-people{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.mi-people__list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mi-people__list li{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:center;background:rgba(255,255,255,.85);border-radius:28px;padding:16px 20px}
+.mi-people__list li:nth-child(2){translate:24px 0;background:#FFF1E6}
+.mi-people__list li:nth-child(3){translate:8px 0;background:#F1F4FB}
+.mi-people__list span{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--paper);font-size:24px}
+.mi-people__list b{font:500 18px/1.3 var(--sans)}
+.mi-people__list small{font-size:15px;color:var(--grey)}
+
+/* Night */
+.mi-night{background:var(--night);color:var(--light-paper)}
+.mi-night em{color:var(--night-blue)}
+.mi-night .mi-kicker{color:#A9ABB6}
+.mi-night .mi-big{color:#D6D3CC}
+.mi-ticks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:34em}
+.mi-ticks li{position:relative;padding-left:34px;font-size:17px;line-height:1.5;color:#D6D3CC}
+.mi-ticks li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--light-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4410C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* Brand */
+.mi-brand__grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.mi-brand__logo{display:grid;place-content:center;justify-items:center;gap:8px;background:var(--cream);border-radius:32px;padding:56px 24px;text-align:center}
+.mi-brand__logo .mi-logo{font-size:clamp(88px,11vw,150px)}
+.mi-brand__logo p{font:300 32px/1.1 var(--serif)!important;margin:0!important}
+.mi-type{display:grid;gap:20px}
+.mi-type p{margin:0!important;background:var(--cream);border-radius:32px;padding:28px 32px;display:grid;gap:8px}
+.mi-type small{font:400 15px/1.4 var(--sans);color:var(--grey)}
+.mi-type__serif{font:400 clamp(44px,5vw,64px)/1 var(--serif)!important}
+.mi-type__sans{font:500 clamp(40px,4.5vw,56px)/1 var(--sans)!important;letter-spacing:-.02em}
+.mi-palette{display:grid;grid-template-columns:repeat(6,1fr);min-height:220px}
+.mi-palette div{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:20px}
+.mi-palette b{font:400 24px/1.1 var(--serif)}
+.mi-palette span{font:500 14px/1.3 var(--sans);opacity:.85}
+.mi-palette small{font-size:13px;opacity:.75}
+.mi-palette div:nth-child(6){box-shadow:inset 0 0 0 1px rgba(35,36,44,.08)}
+
+/* How it's built */
+.mi-paper2{background:rgba(255,226,203,.28)}
+.mi-flow{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mi-flow li{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--cream);border-radius:24px;padding:22px 20px}
+.mi-flow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:36px;width:10px;height:2px;background:var(--grey);opacity:.4}
+.mi-flow__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);font:500 14px/1 var(--sans)}
+.mi-flow b{font:400 26px/1.1 var(--serif)}
+.mi-flow p{font-size:15px!important;line-height:1.5!important;color:#3A3C46;margin:0!important;flex:1}
+.mi-flow small{font:500 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.mi-flow .is-gate{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.mi-flow .is-gate .mi-flow__n{background:var(--blue);color:#fff}
+.mi-flow .is-gate small{color:var(--blue)}
+.mi-flow .is-me .mi-flow__n{background:var(--peach);color:var(--ink)}
+
+/* What's next */
+.mi-end{background:var(--night);color:var(--light-paper)}
+.mi-end em{color:var(--night-blue)}
+.mi-end .mi-kicker{color:#A9ABB6}
+.mi-end .mi-big{color:#D6D3CC}
+.mi-end .mi-h1{font-size:clamp(46px,6.6vw,96px)!important}
+.mi-end__fly{position:absolute;z-index:-1;right:4%;top:5%;width:clamp(150px,18vw,260px);opacity:.9;animation:mi-flutter 7s ease-in-out infinite}
+/* What's next as a dose list: dark rows like the Today screen in dark mode. Done = light paper circle with a dark orange tick (Rocio's dark rule); not yet = an empty ring */
+.mi-next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);margin:36px 0 56px;max-width:1000px}
+.mi-next h3{font:500 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#A9ABB6;margin-bottom:14px}
+.mi-next ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mi-next li{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:22px;background:var(--night-card);font-size:16px;line-height:1.35;color:var(--light-paper)}
+.mi-next li>span:last-child{display:grid;gap:1px}
+.mi-next small{font-size:13px;color:var(--night-blue)}
+.mi-next .is-done small{color:#A9ABB6}
+.mi-next__mark{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--night-blue)}
+.mi-next .is-done .mi-next__mark{background:var(--light-paper);border-color:transparent}
+.mi-next__mark svg{width:16px;fill:none;stroke:var(--dark-orange);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mi-credits{margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid rgba(241,237,230,.15);padding-top:28px}
+.mi-credits dt{font:500 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#A9ABB6}
+.mi-credits dd{margin:6px 0 0;font-size:16px;line-height:1.45}
+
+@media (max-width:960px){
+  .mi-split,.mi-split--rev,.mi-people,.mi-meta,.mi-cols,.mi-brand__grid,.mi-problem,.mi-rules{grid-template-columns:1fr}
+  .mi-split--rev>.mi-phone{order:2}
+  .mi-principles{grid-template-columns:1fr}
+  .mi-findings{grid-template-columns:1fr 1fr}
+  .mi-stats{grid-template-columns:1fr 1fr;gap:20px}
+  .mi-screens{grid-template-columns:repeat(2,1fr)}
+  .mi-screens .is-down{margin-top:0}
+  .mi-flow{grid-template-columns:1fr 1fr}
+  .mi-flow li::after{display:none}
+  .mi-palette{grid-template-columns:repeat(3,1fr)}
+  .mi-credits{grid-template-columns:1fr}
+  .mi-hero{align-items:flex-start;padding-top:56px}
+  .mi-leaf--2{display:none}
+  .mi-hero__fly{top:auto;bottom:24px;translate:0;width:clamp(180px,44vw,300px)}
+}
+@media (max-width:560px){
+  .mi-voice,.mi-flow,.mi-findings,.mi-stats,.mi-next{grid-template-columns:1fr}
+  .mi-screens{grid-template-columns:1fr 1fr;gap:14px}
+  .mi-split>.mi-phone{max-width:260px}
+  .mi-people__list li:nth-child(n){translate:0}
+  .mi-card__count{font-size:52px!important}
+  .mi-note-paper li{font-size:20px}
+  .mi-note-paper__sheet{padding-left:38px;padding-right:16px}
+  .mi-card__fly{width:92px}
+  .mi-end__fly{top:auto;bottom:40px;right:-30px;width:150px;opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){
+  .mi-press::before{animation:none}
+  .mi-hero__fly,.mi-end__fly{animation:none}
+  .mi-card__count span{animation:none}
+  .is-taken .mi-press__print{transition:none}
+}
+
+/* Paper grain over the whole page, like printed stock (Rocio's reference). Fixed, so it doesn't scroll or repaint. */
+.mi::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .4  0 0 0 0 .38  0 0 0 2.2 -.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px}
+/* A smaller butterfly dot on the big hero logo */
+.mi-hero .mi-logo__i img{width:.3em;height:.3em;margin-left:-.15em;top:-.1em}

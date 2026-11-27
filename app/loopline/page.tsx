@@ -163,7 +163,7 @@ function Shot({ file, alt }: { file: string; alt: string }) {
 }
 
 export default function Loopline() {
-  return <main className={`ll ${inter.variable}`}><div className="page-shell"><Header />
+  return <main className={`ll ${inter.variable}`}><div className="page-shell"><Header crumb="Loopline" />
     <section className="cs-hero">
       <div className="cs-brand">
         <span>Welcome to</span>

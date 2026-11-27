@@ -4,7 +4,8 @@ import { SignatureReveal } from "../components/ui/signature-reveal";
 import { VineNav } from "../components/ui/vine-nav";
 
 // The home page has no nav (the lace cloth lists the pages); inner pages get the vine.
-export function Header({ nav = true }: { nav?: boolean }) {
+// Case studies pass `crumb` (the project name) to show a way back: "← Work / Mimo".
+export function Header({ nav = true, crumb }: { nav?: boolean; crumb?: string }) {
   return (<>
     <header className="site-header">
       <a className="skip-link" href="#content">Skip to content</a>
@@ -15,10 +16,16 @@ export function Header({ nav = true }: { nav?: boolean }) {
         </Link>
         <Link className="identity__name" href="/">
           <span>Rocío Espinosa</span>
-          <small>Product Designer</small>
+          {!crumb && <small>Product Designer</small>}
         </Link>
+        {crumb && <nav className="crumb" aria-label="Breadcrumb">
+          <Link className="crumb__back" href="/work"><span aria-hidden="true">←</span> Work</Link>
+          <span className="crumb__sep" aria-hidden="true">/</span>
+          <span className="crumb__here" aria-current="page">{crumb}</span>
+        </nav>}
       </div>
-      {nav && <VineNav />}
+      {/* A case study keeps only its way back, so the vine menu is left out */}
+      {nav && !crumb && <VineNav />}
     </header>
     <div id="content" tabIndex={-1} />
   </>);
