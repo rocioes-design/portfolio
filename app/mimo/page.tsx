@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Geist, Newsreader } from "next/font/google";
 import { Footer, Header } from "../components";
 import { Stamp } from "./stamp";
+import { PdfDemo, SyncDemo } from "./data-demos";
 import "./mimo.css";
 
 // Mimo case study. Calm paper pages, like the app: Newsreader for headings, Geist for the rest, one painted butterfly.
@@ -57,10 +58,6 @@ const pipeline = [
   ["Screenshots", "I compare the real app with my boards and approve, or send it back with comments.", "gate"],
 ];
 
-// What's next, as Mimo's own dose list: built things are stamped, the rest are "Not yet".
-const built = ["Today and the stamp", "History", "My list", "Reminders", "Onboarding", "Settings", "Encrypted backup"];
-const next = ["A PDF for your doctor, made on the phone", "Refills and courses: “That’s the last one”", "Home-screen widgets", "Google Play early access", "Sync through your own cloud folder", "iOS"];
-const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>;
 
 const doubts = ["Did I take it this morning?", "Or was that yesterday?", "Should I take another one?", "I’ll just wait and see…"];
 const rules = ["The canvas always wins.", "Never invent copy. Ask me.", "No network calls, ever.", "Every screen has a dark twin.", "Text sets the height."];
@@ -239,6 +236,38 @@ export default function MimoPage() {
       </div>
     </section>
 
+    {/* YOUR DATA: doctor PDF and sync */}
+    <section className="mi-panel mi-cream" aria-labelledby="data-title">
+      <div className="mi-wide">
+        <p className="mi-kicker">Your data</p>
+        <h2 id="data-title" className="mi-h2">Your log, <em>on your terms.</em></h2>
+        <p className="mi-big">With no account and no server, the log only leaves the phone when the person sends it. Two features make that useful instead of limiting.</p>
+
+        <div className="mi-pdf">
+          <div className="mi-pdf__text">
+            <h3>Share with your doctor</h3>
+            <p>A two-page PDF made on the phone, to print or send before an appointment. It answers what a doctor actually asks: was it taken, and when.</p>
+            <ul className="mi-ticks mi-ticks--light">
+              <li>The numbers that matter first: 116 of 123 doses logged</li>
+              <li>A mark for every dose, day by day, that still reads in black and white</li>
+              <li>When doses were taken against the scheduled time, plus skipped and as-needed doses</li>
+              <li>Room for notes, and a plain line saying it’s the patient’s own log, not a clinical record</li>
+            </ul>
+          </div>
+          <PdfDemo />
+        </div>
+
+        <div className="mi-sync">
+          <div>
+            <h3>Sync, without a Mimo server</h3>
+            <p>For people with two phones, or a phone and a tablet. Mimo encrypts the log on the phone and keeps it in the person’s own Google Drive or iCloud folder. Only their password opens it, and Mimo never sees it. It’s off by default, and asks for nothing until it’s turned on.</p>
+            <p className="mi-sync__line">Log on one device and it shows on the other.</p>
+          </div>
+          <SyncDemo />
+        </div>
+      </div>
+    </section>
+
     {/* DARK + ACCESSIBILITY */}
     <section className="mi-panel mi-night" aria-labelledby="dark-title">
       <div className="mi-wide mi-split">
@@ -305,10 +334,6 @@ export default function MimoPage() {
         <p className="mi-kicker">07 · What’s next</p>
         <h2 id="next-title" className="mi-h1">Coming soon to Android.<br /><em>iOS soon after.</em></h2>
         <p className="mi-big">The core is built. Next come the last features before Google Play early access, then the iPhone version.</p>
-        <div className="mi-next">
-          <div><h3>Built</h3><ul>{built.map((n) => <li key={n} className="is-done"><span className="mi-next__mark"><Check /></span><span>{n}<small>Done</small></span></li>)}</ul></div>
-          <div><h3>Next</h3><ul>{next.map((n) => <li key={n}><span className="mi-next__mark" /><span>{n}<small>Not yet</small></span></li>)}</ul></div>
-        </div>
         <dl className="mi-credits">
           <div><dt>Product, design, brand and copy</dt><dd>Rocío Espinosa</dd></div>
           <div><dt>Code, tests and reviews</dt><dd>AI agents (Claude Code), directed and approved by me</dd></div>

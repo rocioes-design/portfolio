@@ -16,6 +16,15 @@ function StampDisc() {
   </svg>;
 }
 
+// The one-colour butterfly the stamp prints (ReminderScreen board, .sprint), inked through the stamp mask.
+function InkButterfly() {
+  return <svg viewBox="0 0 100 100"><g fill="#0D57B7">
+    <path d="M50 52C52 40 60 24 72 17C78 19 86 27 89 34C88 42 72 51 52 55Z" /><path d="M52 57C62 55 73 58 78 65C76 72 66 80 58 80C55 72 53 64 52 57Z" />
+    <path d="M49 51C46 42 38 33 22 27C18 34 16 44 18 52C26 58 40 60 49 55Z" /><path d="M50 57C44 60 38 64 36 70C40 78 46 84 52 84C54 76 52 66 50 57Z" />
+    <path d="M48.6 46L50.6 45.6L55 72L53.6 72.3Z" /><path d="M49 46.5C47 40 43 34 37 30L37.6 29.2C44 33 48 39.6 50 46Z" /><path d="M50.4 46C50.6 39 52 33.6 55 29L55.9 29.6C53.2 34 51.8 39.4 51.6 46Z" />
+  </g></svg>;
+}
+
 export function Stamp() {
   const [taken, setTaken] = useState(false);
   const count = taken ? 5 : 4;
@@ -36,7 +45,10 @@ export function Stamp() {
 
     <button type="button" className="mi-press" aria-pressed={taken} onClick={() => setTaken((t) => !t)}>
       <StampDisc />
-      <span className="mi-press__print" aria-hidden="true" />
+      <span className="mi-press__done" aria-hidden="true">
+        <span className="mi-press__print"><InkButterfly /></span>
+        <span className="mi-press__time">9:02 pm</span>
+      </span>
       <span className="mi-press__text"><b>Taken</b><small>{taken ? "Tap to undo" : "Tap to stamp"}</small></span>
     </button>
     <p className="mi-stamp__hint">{taken ? "One butterfly in History for today. Tap again to undo." : "Try it. This is how every dose gets logged."}</p>
