@@ -28,25 +28,24 @@ const meta = [
 ];
 
 const principles = [
-  ["Calm, never scolding", "A late dose is “Not yet”, not a red alert. No streaks, no scores, no guilt. Taking medication is already hard enough on some days.", "#FFE2CB"],
-  ["Private by design", "No server, no account, no analytics. Everything stays on the phone. The only thing that can leave it is an encrypted backup the person makes themselves.", "#E4ECF8"],
-  ["A stamp, not a checkbox", "Logging a dose should feel like a small, finished moment. You stamp it, and the butterfly is printed on the day.", "#FFFCF6"],
+  ["A calm voice", "A late dose is “Not yet”. Mimo keeps no streaks or scores, because taking medication is already hard enough on some days.", "#FFE2CB"],
+  ["Private by design", "Everything stays on the phone, and Mimo has no account or server to send it to. The only thing that can leave is an encrypted backup the person makes themselves.", "#E4ECF8"],
+  ["Logging is a small stamp", "Logging a dose should feel like a small, finished moment. You stamp it, and the butterfly is printed on the day.", "#FFFCF6"],
 ];
 
 // Research: desk research in mimo/research_notes/Medication tracking app benchmark (November 2026).
 const findings = [
-  ["Everyone reminds. Few answer “did I take it?”", "The leading apps are built around the scheduled “time to take it”. Knowing what’s already done is a by-product, and the small apps that focus on it put it behind a paywall.", "Mimo opens on what’s already taken: the stamp card, the times, the History."],
-  ["Paywalls on the basics drive people away.", "Medisafe became fully paid outside the US in January 2026. Reviewers say they deleted it, and that charging for a safety feature hurts the people who need it most.", "Logging and reminders stay free. Tips only, through the store."],
-  ["Health data leaks through ads, not hackers.", "The FTC’s cases against GoodRx, BetterHelp, Premom and Cerebral were all about health data sent to advertising platforms, against the apps’ own promises.", "No server, no account, no ads, no analytics. Nothing to leak."],
-  ["Streaks can backfire.", "People engage less after a streak breaks, more so when they blame themselves. With medication, a streak is also a reason to log a dose that wasn’t taken.", "No streaks, no scores. A late dose is “Not yet”."],
-  ["Small details decide if the log is trusted.", "Reviews complain about the alarm time saved instead of the real time, having to open the app to skip, and an accidental swipe unmarking a dose.", "“Taken at 8:12”, the real minute. Undo on every stamp. Log or snooze from the notification."],
-  ["Logging has to take seconds.", "All-in-one trackers ask for check-ins two or three times a day. One reviewer gave up and now texts their medication updates instead.", "One tap to stamp. Mood is optional."],
+  ["Few apps answer “did I take it?”", "The leading apps are built around the scheduled “time to take it”. Knowing what’s already done is a by-product, and the small apps that focus on it put it behind a paywall.", "Mimo opens on what’s already taken: the stamp card, the times, the History."],
+  ["Paywalls on the basics drive people away.", "Medisafe became fully paid outside the US in January 2026. Reviewers say they deleted it, and that charging for a safety feature hurts the people who need it most.", "Logging and reminders stay free, and Mimo is supported by optional tips through the store."],
+  ["Health data leaks through advertising.", "The FTC’s cases against GoodRx, BetterHelp, Premom and Cerebral were all about health data sent to advertising platforms, against the apps’ own promises.", "Mimo runs without a server, an account, ads or analytics, so the data stays on the phone."],
+  ["Streaks can backfire.", "People engage less after a streak breaks, more so when they blame themselves. With medication, a streak is also a reason to log a dose that wasn’t taken.", "Mimo keeps no streaks or scores, and a late dose says “Not yet”."],
+  ["Small details decide if the log is trusted.", "Reviews complain about the alarm time saved instead of the real time, having to open the app to skip, and an accidental swipe unmarking a dose.", "Each stamp saves the real minute, like “Taken at 8:12”, and can be undone. Doses can be logged or snoozed from the notification."],
+  ["Logging has to take seconds.", "All-in-one trackers ask for check-ins two or three times a day. One reviewer gave up and now texts their medication updates instead.", "Logging a dose takes one tap, and the mood check-in is optional."],
 ];
 const tintsR = ["#FFFCF6", "#FFE9D8", "#E4ECF8", "#FFFCF6", "#FFE9D8", "#E4ECF8"];
 const benchmark = ["Medisafe", "MyTherapy", "Apple Health Medications", "Drugs.com", "Bearable", "CareClinic", "DoseDone", "Pill Daily"];
 
 const say = ["Not yet", "Skipped today", "Taken at 8:12"];
-const never = ["Missed!", "You broke your streak"];
 
 const palette = [["Blue", "#0D57B7", "Actions, the logo"], ["Paper", "#F7F1E6", "Background"], ["Peach", "#FFD2B8", "Taken"], ["Ink", "#23242C", "All text"], ["Grey", "#5C5F6B", "Secondary text"], ["White", "#FFFFFF", "Cards"]];
 
@@ -112,7 +111,7 @@ export default function MimoPage() {
     <section className="mi-meta">
       <PaperNote className="mi-meta__note tilt-l"><dl>{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></PaperNote>
       <div>
-        <p className="mi-lead">Most medication apps feel like a hospital or a game. Mimo feels like a paper notebook that remembers for you.</p>
+        <p className="mi-lead">Mimo feels like a paper notebook that remembers what you’ve already taken.</p>
         <p>You stamp each dose when you take it, and Mimo shows <b>what’s done and what’s next</b> for the day. Gentle reminders at the times you choose, a calendar where every day gets its mark, and nothing ever leaves the phone.</p>
       </div>
     </section>
@@ -137,12 +136,12 @@ export default function MimoPage() {
       <div className="mi-wide">
         <p className="mi-kicker">02 · Research</p>
         <h2 id="research-title" className="mi-h2">Taking a dose twice is the most common <em>reported mistake.</em></h2>
-        <p className="mi-big">I started with desk research: a benchmark of medication and mood-tracking apps, their store reviews, published studies and US poison-centre data. The numbers that stood out weren’t about forgetting. They were about not knowing.</p>
+        <p className="mi-big">I started with desk research: a benchmark of medication and mood-tracking apps, their store reviews, published studies and US poison-centre data. The numbers that stood out were about not knowing whether a dose was already taken.</p>
         <div className="mi-stats">
           <div><b>54%</b><span>of children’s ADHD medication errors were a dose taken or given twice</span></div>
           <div><b>56%</b><span>of errors with blood thinners were double doses, mostly in people over 60</span></div>
         </div>
-        <p className="mi-note">US poison-centre reports, 2000–2021 (Pediatrics, 2023; a study of antithrombotic errors). These are shares of reported errors, not of everyone who takes medication. The authors of both point to better ways of tracking what was taken.</p>
+        <p className="mi-note">US poison-centre reports, 2000–2021 (Pediatrics, 2023; a study of antithrombotic errors). They count only the errors that were reported. The authors of both point to better ways of tracking what was taken.</p>
 
         <div className="mi-bench">
           <h3>Benchmark</h3>
@@ -174,8 +173,7 @@ export default function MimoPage() {
           </article>)}
         </div>
         <div className="mi-voice" aria-label="Voice">
-          <div><h3>We say</h3><ul>{say.map((s) => <li key={s}>{s}</li>)}</ul></div>
-          <div className="is-never"><h3>We never say</h3><ul>{never.map((s) => <li key={s}><s>{s}</s></li>)}</ul></div>
+          <div><h3>How Mimo talks about a dose</h3><ul>{say.map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
       </div>
     </section>
@@ -195,8 +193,8 @@ export default function MimoPage() {
 
     <section className="mi-panel" aria-labelledby="screens-title">
       <div className="mi-wide">
-        <h2 id="screens-title" className="mi-h2">Four tabs, one <em>center button.</em></h2>
-        <p className="mi-big">Today, History, My list and Settings, with a + in the middle to add a medication or vitamin from anywhere. Every heading is a sentence, not a label.</p>
+        <h2 id="screens-title" className="mi-h2">Four tabs and one <em>center button.</em></h2>
+        <p className="mi-big">Today, History, My list and Settings, with a + in the middle to add a medication or vitamin from anywhere. Every heading is a sentence.</p>
       </div>
       <ol className="mi-screens">
         <li><Phone src={shot("today")} alt="Today: Your morning is taken care of. Logged today 4 of 7, four morning doses taken, an antibiotic not yet due at 2:00 pm" /><b>Today</b><span>Know what you’ve already taken</span></li>
@@ -213,7 +211,7 @@ export default function MimoPage() {
         <div>
           <p className="mi-kicker">Reminders</p>
           <h2 id="reminder-title" className="mi-h2">A gentle nudge, <em>a stamp when done.</em></h2>
-          <p className="mi-big">The reminder isn’t an alarm. It’s a moment: the name, the dose, and one round stamp to press. “In 15 minutes” and “Skip today” are always there, without judgement.</p>
+          <p className="mi-big">The reminder isn’t an alarm: the name, the dose, and one round stamp to press. “In 15 minutes” and “Skip today” are always there, without judgement.</p>
           <p className="mi-big">If a dose isn’t logged, Mimo asks once more 15 minutes later, then lets it be. Mimo only asks for notification permission when you turn reminders on, after explaining why.</p>
         </div>
       </div>
@@ -225,7 +223,7 @@ export default function MimoPage() {
         <div>
           <p className="mi-kicker">For the people you look after</p>
           <h2 id="people-title" className="mi-h2">“For you, Mia <em>and Luna.</em>”</h2>
-          <p className="mi-big">Many people give medication to someone else: a child, a parent, a pet. Mimo can keep a list for each of them, with their own count, and one reminder names everyone. A dose for someone else is “Given”, not “Taken”.</p>
+          <p className="mi-big">Many people give medication to someone else: a child, a parent, a pet. Mimo can keep a list for each of them, with their own count, and one reminder names everyone. A dose for someone else is logged as “Given”.</p>
           <p className="mi-big"><b>The rule: with only “You”, Mimo looks exactly as it does without this feature.</b> Nobody pays in complexity for something they don’t use.</p>
         </div>
         <ul className="mi-people__list" aria-label="Example notification">
@@ -240,8 +238,8 @@ export default function MimoPage() {
     <section className="mi-panel mi-cream" aria-labelledby="data-title">
       <div className="mi-wide">
         <p className="mi-kicker">Your data</p>
-        <h2 id="data-title" className="mi-h2">Your log, <em>on your terms.</em></h2>
-        <p className="mi-big">With no account and no server, the log only leaves the phone when the person sends it. Two features make that useful instead of limiting.</p>
+        <h2 id="data-title" className="mi-h2">Your log, <em>your terms.</em></h2>
+        <p className="mi-big">With no account and no server, the log only leaves the phone when the person sends it. Two features help the person share it when they choose to.</p>
 
         <div className="mi-pdf">
           <div className="mi-pdf__text">
@@ -251,7 +249,7 @@ export default function MimoPage() {
               <li>The numbers that matter first: 116 of 123 doses logged</li>
               <li>A mark for every dose, day by day, that still reads in black and white</li>
               <li>When doses were taken against the scheduled time, plus skipped and as-needed doses</li>
-              <li>Room for notes, and a plain line saying it’s the patient’s own log, not a clinical record</li>
+              <li>Room for notes, and a plain line saying it’s the patient’s own log</li>
             </ul>
           </div>
           <PdfDemo />
@@ -259,7 +257,7 @@ export default function MimoPage() {
 
         <div className="mi-sync">
           <div>
-            <h3>Sync, without a Mimo server</h3>
+            <h3>Sync without a Mimo server</h3>
             <p>For people with two phones, or a phone and a tablet. Mimo encrypts the log on the phone and keeps it in the person’s own Google Drive or iCloud folder. Only their password opens it, and Mimo never sees it. It’s off by default, and asks for nothing until it’s turned on.</p>
             <p className="mi-sync__line">Log on one device and it shows on the other.</p>
           </div>
@@ -274,9 +272,9 @@ export default function MimoPage() {
         <div>
           <p className="mi-kicker">Dark mode & large text</p>
           <h2 id="dark-title" className="mi-h2">Easy on the eyes <em>at night.</em></h2>
-          <p className="mi-big">Evening doses happen in the dark, so every screen has a dark twin, drawn on the canvas, not inverted by code. Selected states use light paper with dark orange, never a muddy fill with blue text.</p>
+          <p className="mi-big">Evening doses happen in the dark, so every screen has a dark twin, drawn on the canvas. Selected states use light paper with dark orange.</p>
           <ul className="mi-ticks">
-            <li>Text sets the height: nothing is cut off at 200% text on a small 360dp phone, never the medication name</li>
+            <li>Text sets the height: at 200% text on a small 360dp phone, every word wraps and stays readable, including long medication names</li>
             <li>Above 130% text, the tab bar shows icons only</li>
             <li>Tap targets of 44dp or more, real roles and labels for screen readers</li>
             <li>With Reduce Motion on, the butterfly stays still</li>
@@ -310,7 +308,7 @@ export default function MimoPage() {
     <section className="mi-panel mi-paper2" aria-labelledby="built-title">
       <div className="mi-wide">
         <p className="mi-kicker">06 · How it’s built</p>
-        <h2 id="built-title" className="mi-h2">I approve specs and screenshots, <em>not code.</em></h2>
+        <h2 id="built-title" className="mi-h2">I approve specs <em>and screenshots.</em></h2>
         <p className="mi-big">Mimo is built by a small team of AI agents working in pull requests. I stay where a designer adds the most: the canvas, the rules and the final look. Agents plan, build, test and review; I hold the two gates.</p>
         <ol className="mi-flow">
           {pipeline.map(([t, d, who], i) => <li key={t} className={`is-${who}`}>
@@ -322,7 +320,7 @@ export default function MimoPage() {
         </ol>
         <div className="mi-rules">
           <PaperNote title="Rules every agent follows" items={rules} className="tilt-l" />
-          <p className="mi-big">The canvas always wins over the code. If something is missing from it, agents don’t guess: they write an open question and wait for me. Privacy is checked on every change too: no network calls are allowed in the app’s code.</p>
+          <p className="mi-big">The canvas always wins over the code. When something is missing from it, agents write an open question and wait for my answer. Privacy is checked on every change too: no network calls are allowed in the app’s code.</p>
         </div>
       </div>
     </section>
