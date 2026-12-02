@@ -28,10 +28,10 @@ const meta = [
 ];
 
 const findings = [
-  ["Weather advice should be simple.", "Wardrobe apps can personalize outfits, but setting them up takes time. Weather apps give you instant recommendations, but they’re generic and don’t account for your personal preferences.", "Useful from day one. More personal over time."],
+  ["Weather advice should be simple.", "Wardrobe apps can personalize outfits, but setting them up takes time, and the instant advice in weather apps is the same for everyone.", "Make it useful on day one, and more personal with every day of use."],
   ["One bad suggestion can break trust.", "35% of reviews that mention the weather rated the experience 3 stars or lower. The complaints usually say that recommendations make no sense: sandals in the snow, sweaters in a heatwave.", "The weather logic is the main product."],
   ["Everyone experiences the weather differently.", "The same forecast can mean a light jacket for one person and a heavy coat for another. Most weather apps treat everyone the same, leaving users to figure out what works for them.", "Personalize gradually, learning from every bit of feedback."],
-  ["Setup is why people quit.", "“A whole day taking photos” before getting any recommendations. Users usually don’t have time before heading out.", "No closet catalog. Two questions instead."],
+  ["Setup is why people quit.", "“A whole day taking photos” before getting any recommendations. Users usually don’t have time before heading out.", "Ask two quick questions and skip the closet catalog."],
   ["Getting dressed is a decision you make for the whole day.", "Many reviews mentioned layering, highlighting a common frustration: an outfit that works in the morning might be too warm by the afternoon.", "Help people dress for the whole day ahead."],
   ["People expect to plan for other places or trips.", "Many reviews ask to change the city or plan a trip.", "A city search and a packing list."],
   ["Getting dressed shouldn’t feel stressful.", "Users appreciate quick-glance widgets and clear, simple language. When deciding what to wear already feels overwhelming, more data only adds to the noise.", "One answer, in simple words."],
@@ -129,7 +129,7 @@ export default function WhetherPage() {
     <section className="wh-meta">
       <dl>{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <div className="wh-meta__intro">
-        <p className="wh-lead">Weather apps tell you it’s 14°. Whether tells you to take the jacket, and when you can take it off.</p>
+        <p className="wh-lead">Whether tells you to take the jacket, and when you can take it off.</p>
         <p>It’s a phone app that turns the forecast into <b>one clear answer for the whole day</b>: what to wear, what to bring, and when a layer can come off. The user checks in every day to answer one question, “How did today feel?”, and Whether uses each answer to improve future recommendations.</p>
       </div>
     </section>
@@ -141,7 +141,7 @@ export default function WhetherPage() {
         <p className="wh-kicker">01 · The problem</p>
         <h2 id="problem-title" className="wh-quote">“It’s 14°. But do I need a jacket?”</h2>
         <div className="wh-cols">
-          <p>14° in summer is not the same as 14° in winter. Temperature alone doesn’t tell the whole story. Wind can make it feel colder, the temperature might rise by 8° in the afternoon, and some people simply feel the cold more than others.</p>
+          <p>14° feels different in summer and in winter, and the temperature leaves a lot out. Wind can make it feel colder, the temperature might rise by 8° in the afternoon, and some people simply feel the cold more than others.</p>
           <p>Wardrobe apps try to solve this, but many ask you to photograph and upload your entire closet before they can help. Getting dressed shouldn’t take that long.</p>
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function WhetherPage() {
     <section className="wh-panel wh-bench-panel" aria-labelledby="bench-title">
       <div className="wh-wide">
         <p className="wh-kicker">02 · Research · Benchmark</p>
-        <h2 id="bench-title" className="wh-h2">Fast or personal. Pick one.</h2>
+        <h2 id="bench-title" className="wh-h2">Few apps are both fast and personal.</h2>
         <p className="wh-big">First I benchmarked the apps that already answer “what should I wear today?”: closet apps, weather apps with an avatar, and a few niche ones for runners and kids. Mapped by how much setup they need and how personal the advice gets, one corner was empty.</p>
         <Benchmark />
       </div>
@@ -202,7 +202,7 @@ export default function WhetherPage() {
         <div>
           <p className="wh-kicker">03 · The idea</p>
           <h2 id="idea-title" className="wh-h1">One answer<br />to get to know you.</h2>
-          <p className="wh-big">No weather report. A sentence, an outfit and a “bring” list, for the whole time you’re out. Then one question every evening.</p>
+          <p className="wh-big">A sentence, an outfit and a “bring” list for the whole time you’re out, then one question every evening.</p>
           <ol className="wh-loop">{loop.map(([l, c], i) => <li key={l} style={{ background: c, animationDelay: `${i * 0.6}s` }}><span>{i + 1}</span>{l}</li>)}</ol>
         </div>
         <Phone src={shot("home-sunny")} alt="Today screen: 17°C sunny, 'The sun is doing the most today', the day strip and the outfit" className="tilt-r" />
@@ -227,7 +227,7 @@ export default function WhetherPage() {
 
     {/* SCREENS */}
     <section className="wh-panel wh-sky" aria-labelledby="onb-title">
-      <div className="wh-wide"><p className="wh-kicker">04 · The app</p><h2 id="onb-title" className="wh-h2">Set up in 30 seconds. No closet photos required.</h2>
+      <div className="wh-wide"><p className="wh-kicker">04 · The app</p><h2 id="onb-title" className="wh-h2">Set up in 30 seconds.</h2>
         <p className="wh-big">Tell Whether where you are, how sensitive you are to the cold, how you get around, and when you’re usually out. Then get straight to a personalized recommendation for the day.</p></div>
       <div className="wh-marquee" aria-label="Onboarding screens"><div className="wh-marquee__track">
         {[...onboarding, ...onboarding].map((s, i) => <Phone key={i} inset src={shot(s)} alt={i < onboarding.length ? `Onboarding step ${i + 1}` : ""} />)}
@@ -236,7 +236,7 @@ export default function WhetherPage() {
 
     <section className="wh-panel wh-cream" aria-labelledby="today-title">
       <div className="wh-wide"><h2 id="today-title" className="wh-h2">Today, whatever the weather.</h2>
-        <p className="wh-big">The big number is how it <i>feels</i>. The headline is a sentence, not a number. Each condition has its own color, always with a word, since no brand color passes contrast with white text. So text on color is always Dark.</p></div>
+        <p className="wh-big">The big number is how it <i>feels</i>. The headline is a sentence. Each condition has its own color, always with a word, since no brand color passes contrast with white text. So text on color is always Dark.</p></div>
       <div className="wh-forecasts">
         {forecasts.map(([s, label, temp, c]) => <div key={s} className="wh-forecast" style={{ background: c }}>
           <span className="wh-forecast__t">{temp}</span>
@@ -251,8 +251,8 @@ export default function WhetherPage() {
         <div>
           <h2 id="out-title" className="wh-h2">Not everyone has a routine.</h2>
           <p>The first idea was a button that changed based on the time of day. But some people work from home, and plenty of people don’t follow a fixed routine.</p>
-          <p>Instead of guessing what users are doing, the center button always offers the same two options: <b>Heading out now?</b> and <b>Check in</b>.</p>
-          <p><b>One consistent entry point. No assumptions about your day.</b></p>
+          <p>The center button always offers the same two options: <b>Heading out now?</b> and <b>Check in</b>.</p>
+          <p><b>One consistent entry point for every kind of day.</b></p>
         </div>
         <div className="wh-pair">
           <Phone top="#CCCBC7" src={shot("heading-out-sheet")} alt="Heading out sheet: back in about 2–3 hours, a mini outfit answer" className="tilt-l" />
@@ -262,9 +262,9 @@ export default function WhetherPage() {
     </section>
 
     <section className="wh-panel wh-coral" aria-labelledby="trip-title">
-      <div className="wh-wide"><h2 id="trip-title" className="wh-h2">Madrid in 23 days? Start with an estimate, not a promise.</h2>
+      <div className="wh-wide"><h2 id="trip-title" className="wh-h2">Madrid in 23 days? Start with an estimate.</h2>
         <p className="wh-big">The forecast gets more reliable as your trip approaches. Whether makes that uncertainty visible, moving from typical weather to early forecasts and finally to the actual forecast, while showing how each update changes your packing list.</p>
-        <p className="wh-big"><b>Plan ahead with what’s known. Adjust as the forecast gets clearer.</b></p></div>
+        <p className="wh-big"><b>Whether plans with what’s known and updates the list as the forecast gets clearer.</b></p></div>
       <ol className="wh-trip">
         {trip.map(([s, when, what]) => <li key={s}><Phone src={shot(s)} alt={`Trip screen, ${when}: ${what}`} /><b>{when}</b><span>{what}</span></li>)}
       </ol>
@@ -275,7 +275,7 @@ export default function WhetherPage() {
       <div className="wh-wide">
         <p className="wh-kicker">05 · Brand</p>
         <h2 id="name-title" className="wh-swap" aria-label="Weather, whether"><span>Weather</span><span>Whether</span></h2>
-        <p className="wh-big">The app answers <i>whether</i> to wear a jacket and <i>whether</i> to take an umbrella. The name holds the whole idea: the decision, not the data.</p>
+        <p className="wh-big">The app answers <i>whether</i> to wear a jacket and <i>whether</i> to take an umbrella. The name holds the whole idea: the decision you make each morning.</p>
       </div>
     </section>
 

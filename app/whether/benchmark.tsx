@@ -18,7 +18,7 @@ const apps: { id: string; name: string; kind: Kind; x: number; y: number; meta: 
   { id: "dailydress", name: "Daily Dress Me", kind: "weather", x: 12, y: 22, meta: "iOS + Android · free", take: "Outfit ideas from the forecast, and you can switch cities for a trip. Running since 2014." },
   { id: "thewear", name: "TheWear & co.", kind: "weather", x: 30, y: 10, meta: "iOS · free", take: "Simple rules based on the temperature. Low ratings, around 2.5★." },
   { id: "goldilocks", name: "Goldilocks Run Club", kind: "niche", x: 28, y: 54, meta: "iOS · for runners", take: "The only app that learns: if you felt too cold last time, it adjusts the next suggestion. But only for runs." },
-  { id: "whether", name: "Whether", kind: "us", x: 20, y: 81, meta: "Android", take: "Instant like a weather app, personal like a closet app, with no closet to photograph. One tap a day teaches it how you feel the weather." },
+  { id: "whether", name: "Whether", kind: "us", x: 20, y: 81, meta: "Android", take: "An instant answer that learns how you feel the weather from one tap a day, with no closet to photograph." },
 ];
 
 // ● yes · ◐ partly · ○ no · – not found in the benchmark
@@ -26,11 +26,11 @@ type Mark = "yes" | "part" | "no" | "nf";
 const cols = ["No closet to set up", "Learns how you feel", "Changes through the day", "Other cities & trips"];
 const rows: [string, Mark[], string?][] = [
   ["PutTogether", ["no", "no", "yes", "nf"]],
-  ["Cladwell", ["no", "no", "no", "part"], "Plans the week, not trips"],
+  ["Cladwell", ["no", "no", "no", "part"], "Plans the week ahead"],
   ["Acloset", ["no", "no", "no", "nf"]],
   ["Weather Fit", ["yes", "no", "nf", "nf"]],
   ["Daily Dress Me", ["yes", "no", "nf", "yes"]],
-  ["Goldilocks Run Club", ["yes", "part", "nf", "nf"], "Learns, but only for runs"],
+  ["Goldilocks Run Club", ["yes", "part", "nf", "nf"], "Learns from runs only"],
   ["Whether", ["yes", "yes", "yes", "yes"]],
 ];
 const markLabel: Record<Mark, string> = { yes: "Yes", part: "Partly", no: "No", nf: "Not found" };
@@ -57,7 +57,7 @@ export function Benchmark() {
   return <div className="wh-bench">
     <div className="wh-bench__grid">
       <motion.div className="wh-map" initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.4 }}>
-        <div className="wh-map__zone" aria-hidden="true"><span>The gap: instant <em>and</em> personal.<br />No other app does both.</span></div>
+        <div className="wh-map__zone" aria-hidden="true"><span>The empty corner: instant <em>and</em> personal.</span></div>
         <span className="wh-map__ax wh-map__ax--x" aria-hidden="true"><b>Instant</b><i>Setup</i><b>Photograph your closet</b></span>
         <span className="wh-map__ax wh-map__ax--y" aria-hidden="true"><b>Generic</b><i>Advice</i><b>Made for you</b></span>
         {others.map((a, i) => <span key={a.id} className="wh-map__pt" style={{ "--x": a.x, "--y": a.y } as CSSProperties}>

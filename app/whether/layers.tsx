@@ -35,7 +35,7 @@ export function Layers() {
       <div className="wh-layers__copy">
         <p className="wh-kicker">Finding 05 · Dress for the whole day</p>
         <h2 id="layers-title">Cold morning,<br />warm afternoon.</h2>
-        <p>Reviewers kept saying the same thing: the advice is right at 8am and wrong by lunch. So every layer in Whether comes with a “when”. Scroll through Sofía’s day.</p>
+        <p>Reviewers kept saying the same thing: the advice that fits at 8am stops fitting by lunch. So every layer in Whether comes with a “when”. Scroll through Sofía’s day.</p>
         <div className="wh-layers__clock" aria-live="polite">
           <span className="wh-layers__temp">{temp}°</span>
           <span className="wh-layers__time">{clock(t)}</span>
