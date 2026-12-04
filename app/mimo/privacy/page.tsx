@@ -25,6 +25,7 @@ const sections: Section[] = [
     h: "What you can choose to send from your phone",
     li: [
       "Encrypted backups: a locked file saved where you choose, such as your phone’s Files. Only your password opens it.",
+      "Sync between devices: your data is locked on your phone before it is saved to a folder you choose.",
       "The doctor PDF: made on your phone. It goes only where you send it.",
       "Tips: paid through Google Play under Google’s privacy policy. We receive only whether the payment went through.",
     ],
@@ -51,7 +52,7 @@ export default function MimoPrivacy() {
     <main className={`mp ${newsreader.variable} ${geist.variable}`}>
       <article className="mp-page">
         <h1>Mimo privacy policy</h1>
-        <p className="mp-date">Last updated: 2 December 2026</p>
+        <p className="mp-date">Last updated: 4 December 2026</p>
         {sections.map((s, i) => (
           <section key={i}>
             {s.h && <h2>{s.h}</h2>}
