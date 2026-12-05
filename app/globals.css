@@ -140,11 +140,8 @@
 .about-faq__answer a:focus-visible{outline:2px solid #2b2112;outline-offset:2px;border-radius:2px}
 .about-faq__avatar svg{width:22px;height:22px}
 
-/* Flowering sprays in the top corners of Work and Sketches (the About frame's corner, on its own) */
-.has-corners{position:relative}
-.page-corner{position:absolute;top:24px;width:clamp(92px,16vw,200px);height:auto;pointer-events:none}
-.page-corner--left{left:0}
-.page-corner--right{right:0;transform:scaleX(-1)}
+/* The rose divider from the home cloth, above the Work and Sketches titles */
+.page-divider{display:block;width:min(300px,80%);height:auto;margin:0 auto 8px;overflow:visible}
 
 /* Scroll cues on About, both from old printed books */
 /* Catchword: the first word of the next page, at the bottom right of this one */

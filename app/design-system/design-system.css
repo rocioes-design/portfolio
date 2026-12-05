@@ -283,7 +283,6 @@
 .ds-ornament svg{display:block;width:100%;height:auto;overflow:visible}
 .ds-ornament--divider{width:min(320px,100%)}
 .ds-ornament--small{width:180px;margin-top:6px}
-.ds-ornament--corner{width:150px}
 .ds-ornament--flower{width:56px}
 .ds-ornament--initial{width:96px;height:96px}
 .ds-grid--frames{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}

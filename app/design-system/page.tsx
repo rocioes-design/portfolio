@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Footer, Header } from "../components";
 import { FlowerLogo } from "../../components/ui/bloom-logo";
 import { FrameFlower } from "../../components/ui/frame-flower";
-import { FloralCorner, FloralDivider, FloralFrame } from "../../components/ui/floral-frame";
+import { FloralDivider, FloralFrame } from "../../components/ui/floral-frame";
 import { LaceCloth } from "../../components/ui/lace-cloth";
 import { VineNav } from "../../components/ui/vine-nav";
 import { SendDemo, Swatch, WindowDemo } from "./demos";
@@ -236,8 +236,7 @@ export default function DesignSystem() {
           </Sub>
           <Sub id="ornaments" title="Ornaments" tag="core">
             <div className="ds-grid">
-              <Specimen label="Floral divider · above the home title" wide><span className="ds-ornament ds-ornament--divider"><FloralDivider /></span></Specimen>
-              <Specimen label="Corner spray · Work and Sketches"><span className="ds-ornament ds-ornament--corner"><FloralCorner /></span></Specimen>
+              <Specimen label="Floral divider · above every page title" wide><span className="ds-ornament ds-ornament--divider"><FloralDivider /></span></Specimen>
               <Specimen label="Flower · the site mark"><span className="ds-ornament ds-ornament--flower"><FrameFlower /></span></Specimen>
               <Specimen label="Drop cap · made with INITIĀLIS" tag="one-off"><img className="ds-ornament--initial" src="/media/about/initial-i.png" alt="An illuminated letter I with vines and flowers" /></Specimen>
             </div>

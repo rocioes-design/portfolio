@@ -4,8 +4,8 @@ import "./floral-frame.css";
 import { HandDrawnFilters } from "./hand-drawn";
 
 // A botanical frame in the style of old hand-coloured book borders: a flowering vine winds
-// round the card, flower clusters sit in the corners and sprays creep in from the inner corners
-// so the opening reads as a soft arch. Every leaf and petal is inked and washed with colour.
+// round the card and flower clusters sit in the corners. Every leaf and petal is inked and
+// washed with colour.
 // Drawn to the measured size, like the lace cloth.
 
 type P = [number, number];
@@ -115,36 +115,6 @@ function sideVine(art: Art, len: number, band: number, map: (p: P) => P, salt: n
   art.strands.push(second);
 }
 
-// A spray creeping in from one inner corner: two arms hugging the edges, with leaves,
-// flowers and buds. Drawn for the top left; map() mirrors it into the other corners.
-function cornerSpray(art: Art, size: number, map: (p: P) => P) {
-  const arms: [P, P, P, P][] = [
-    [[18, 18], [size * 0.3, 2], [size * 0.7, 24], [size, 14]],
-    [[18, 18], [2, size * 0.3], [24, size * 0.7], [14, size]],
-  ];
-  arms.forEach((arm, k) => {
-    art.stems.push(`M${pt(map(arm[0]))}C${pt(map(arm[1]))} ${pt(map(arm[2]))} ${pt(map(arm[3]))}`);
-    [0.2, 0.34, 0.5, 0.66, 0.82].forEach((t, j) => {
-      const b = bez(...arm, t);
-      const tan = unit(sub(bez(...arm, Math.min(1, t + 0.02)), b));
-      const side = (j % 2 ? 1 : -1) * (k ? -1 : 1);
-      const l = size * (0.24 - t * 0.09);
-      const tip = add(add(b, mul(tan, l * 0.65)), mul(perp(tan), side * l * 0.75));
-      leaf(art, map(b), map(tip), { dark: j % 2 === 1, teeth: j % 3 === 0 });
-    });
-    const fb = bez(...arm, 0.42);
-    const inward: P = k ? [1, 0] : [0, 1];
-    const fc = add(fb, mul(inward, size * 0.13));
-    art.stems.push(`M${pt(map(fb))}L${pt(map(fc))}`);
-    art.flowers.push({ c: map(fc), r: size * 0.085, a: k * 30 });
-    const end = arm[3];
-    const tipDir: P = k ? [0, 1] : [1, 0];
-    art.buds.push({ c: map(add(end, mul(tipDir, 3))), r: size * 0.04, a: deg(sub(map(add(end, tipDir)), map(end))) });
-  });
-  leaf(art, map([16, 16]), map([size * 0.36, size * 0.34]), { dark: true, teeth: true, width: 0.4 });
-  art.flowers.push({ c: map([20, 20]), r: size * 0.12, a: 12 });
-}
-
 const PETAL = (r: number) =>
   `M0 ${-r * 0.1}C${r * 0.46} ${-r * 0.28} ${r * 0.5} ${-r * 0.92} ${r * 0.12} ${-r}Q0 ${-r * 0.9} ${-r * 0.12} ${-r}C${-r * 0.5} ${-r * 0.92} ${-r * 0.46} ${-r * 0.28} 0 ${-r * 0.1}Z`;
 
@@ -223,7 +193,6 @@ export function FloralFrame({ children, className }: { children: ReactNode; clas
   const { w, h } = size;
   const compact = w < 560;
   const band = compact ? 38 : 54;
-  const spray = compact ? 84 : 134;
 
   const art: Art = { stems: [], strands: [], leaves: [], flowers: [], buds: [] };
   sideVine(art, w, band, ([s, o]) => [s, o], 0);
@@ -231,8 +200,6 @@ export function FloralFrame({ children, className }: { children: ReactNode; clas
   sideVine(art, h, band, ([s, o]) => [o, h - s], 1);
   sideVine(art, h, band, ([s, o]) => [w - o, s], 0);
   for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as P[]) {
-    const m = ([x, y]: P): P => [fx > 0 ? band + x : w - band - x, fy > 0 ? band + y : h - band - y];
-    cornerSpray(art, spray, m);
     // A cluster where the vines meet in the corner
     const corner = ([x, y]: P): P => [fx > 0 ? x : w - x, fy > 0 ? y : h - y];
     const cc: P = [band * 0.5, band * 0.5];
@@ -248,51 +215,6 @@ export function FloralFrame({ children, className }: { children: ReactNode; clas
       </svg>
       <div className="floral-frame__content">{children}</div>
     </div>
-  );
-}
-
-// A loose spray for a page corner: a flower cluster with leafy arms reaching along the top
-// and down the side. Drawn for the top left; flip it with CSS for the top right.
-const CORNER_W = 200, CORNER_H = 150;
-function cornerArt() {
-  const art: Art = { stems: [], strands: [], leaves: [], flowers: [], buds: [] };
-  const arms: [P, P, P, P][] = [
-    [[16, 16], [70, 0], [130, 26], [192, 14]],
-    [[16, 16], [0, 50], [28, 96], [14, 142]],
-  ];
-  arms.forEach((arm, k) => {
-    art.stems.push(`M${pt(arm[0])}C${pt(arm[1])} ${pt(arm[2])} ${pt(arm[3])}`);
-    art.strands.push(`M${pt(add(arm[0], [3, 3]))}C${pt(add(arm[1], k ? [8, 0] : [0, 9]))} ${pt(add(arm[2], k ? [8, 0] : [0, 9]))} ${pt(bez(...arm, 0.7))}`);
-    [0.16, 0.28, 0.4, 0.52, 0.64, 0.76, 0.88].forEach((t, j) => {
-      const b = bez(...arm, t);
-      const tan = unit(sub(bez(...arm, Math.min(1, t + 0.02)), b));
-      const side = (j % 2 ? 1 : -1) * (k ? -1 : 1);
-      const l = 30 - t * 14;
-      leaf(art, b, add(add(b, mul(tan, l * 0.6)), mul(perp(tan), side * l * 0.78)), { dark: j % 2 === 1, teeth: j % 3 === 0 });
-    });
-    for (const t of k ? [0.5] : [0.36, 0.7]) {
-      const b = bez(...arm, t);
-      const fc = add(b, k ? [16, 6] : [6, 16]);
-      art.stems.push(`M${pt(b)}L${pt(fc)}`);
-      art.flowers.push({ c: fc, r: 10, a: t * 90 });
-    }
-    const end = arm[3];
-    art.buds.push({ c: add(end, k ? [0, 3] : [3, 0]), r: 4.5, a: k ? 90 : 0 });
-  });
-  leaf(art, [16, 16], [58, 52], { dark: true, teeth: true, width: 0.4 });
-  leaf(art, [16, 16], [62, 26], { teeth: true });
-  art.flowers.push({ c: [20, 20], r: 16, a: 12 });
-  art.flowers.push({ c: [48, 34], r: 9, a: 40 });
-  return art;
-}
-const CORNER = cornerArt();
-
-export function FloralCorner({ className }: { className?: string }) {
-  const id = `fc${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  return (
-    <svg className={`floral-corner ${className || ""}`} viewBox={`-4 -4 ${CORNER_W + 8} ${CORNER_H + 8}`} aria-hidden="true">
-      <Botanical art={CORNER} id={id} />
-    </svg>
   );
 }
 
