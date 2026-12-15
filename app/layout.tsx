@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Averia_Serif_Libre, EB_Garamond } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { MagicCursor } from "../components/ui/magic-cursor";
 import { MotionProvider } from "../components/ui/motion-provider";
+import { SiteAnalytics } from "../components/ui/site-analytics";
 import "./globals.css";
 import "./framer-home.css";
 
@@ -15,5 +15,5 @@ const averiaSerif = Averia_Serif_Libre({ weight: "400", subsets: ["latin"], vari
 // Classic serif for the lace cloth and the About frame (italic titles, regular text).
 const garamond = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-garamond" });
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${averiaSerif.variable} ${garamond.variable}`}><body><MotionProvider>{children}</MotionProvider><MagicCursor /><Analytics /></body></html>;
+  return <html lang="en" className={`${averiaSerif.variable} ${garamond.variable}`}><body><MotionProvider>{children}</MotionProvider><MagicCursor /><SiteAnalytics /></body></html>;
 }
