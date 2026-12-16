@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { SignatureReveal } from "../components/ui/signature-reveal";
 import { SwallowLogo } from "../components/ui/swallow-logo";
-import { VineNav } from "../components/ui/vine-nav";
 
-// The home page has no nav (its main sheet lists the pages, and an open paper has its own way back); inner pages get the vine.
+// There is no menu: the main sheet lists the pages, and an open paper or the Design System page has a Back tab.
 // Case studies pass `crumb` (the project name) to show a way back: "← Work / Mimo".
-export function Header({ nav = true, crumb }: { nav?: boolean; crumb?: string }) {
+export function Header({ crumb }: { crumb?: string }) {
   return (<>
     <header className="site-header">
       <a className="skip-link" href="#content">Skip to content</a>
@@ -24,8 +23,6 @@ export function Header({ nav = true, crumb }: { nav?: boolean; crumb?: string })
           <span className="crumb__here" aria-current="page">{crumb}</span>
         </nav>}
       </div>
-      {/* A case study keeps only its way back, so the vine menu is left out */}
-      {nav && !crumb && <VineNav />}
     </header>
     <div id="content" tabIndex={-1} />
   </>);

@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 
 // What is in the parcel lives in app/parcel/bits-view.tsx
 export default function BitsAndPieces() {
-  return null;
+  return <div aria-hidden="true" />; // the top of the page, see layout.tsx
 }

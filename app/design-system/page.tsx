@@ -4,8 +4,8 @@ import Image from "next/image";
 import { Footer, Header } from "../components";
 import { EngravedBorder } from "../../components/ui/engraved-border";
 import { Swallow, SwallowLogo } from "../../components/ui/swallow-logo";
-import { VineNav } from "../../components/ui/vine-nav";
 import { Paperclip } from "../about/paperclip";
+import { BackLink } from "../back-link";
 import { Cover } from "../notebook/cover";
 import { courier, marker, oranienbaum, prata } from "../paper-fonts";
 import { Parcel } from "../parcel/parcel";
@@ -153,7 +153,7 @@ const radii = [
 const durations = [
   { ms: 125, exit: 90, name: "Fast", token: "--dur-fast", usage: "Hover, focus, color changes, the gliding highlight" },
   { ms: 200, exit: 150, name: "Moderate", token: "--dur-moderate", usage: "A paper nudging out under the pointer" },
-  { ms: 275, exit: 200, name: "Slow", token: "--dur-slow", usage: "Project windows, the vine’s leaves" },
+  { ms: 275, exit: 200, name: "Slow", token: "--dur-slow", usage: "Project windows" },
   { ms: 400, exit: 340, name: "To the front", usage: "A paper or a notebook coming over the pile" },
   { ms: 400, name: "Page turn", usage: "One sheet in a notebook; several follow 60ms apart" },
   { ms: 540, name: "Parcel", usage: "Its trip to the front, still wrapped" },
@@ -204,10 +204,11 @@ export default function DesignSystem() {
   return <div className="page-shell"><Header />
     <main>
     <div className="ds-layout">
-      <aside className="ds-aside"><RailToc items={toc} /></aside>
+      <aside className="ds-aside"><div className={`open-sheet__back ds-way-back ${courier.className}`}><BackLink /></div><RailToc items={toc} /></aside>
 
       <article className="ds-content">
         <MobileToc items={toc} />
+        <div className={`open-sheet__back ds-way-back ds-way-back--phone ${courier.className}`}><BackLink /></div>
         <header className="ds-hero" id="overview">
           <h1 className={prata.className}>Design System</h1>
           <p className="ds-hero__sub">Rocío Espinosa’s portfolio</p>
@@ -276,7 +277,6 @@ export default function DesignSystem() {
               <Specimen label="Drop cap · INITIĀLIS" tag="one-off"><img className="ds-ornament--initial" src="/media/about/initial-i.png" alt="An illuminated letter I with vines and flowers" /></Specimen>
               <Specimen label="Paperclip" tag="one-off"><span className="ds-clip"><Paperclip metal="silver" /></span></Specimen>
               <Specimen label="Stickers · inside the parcel" wide><span className="ds-stickers"><MateSticker /><CoffeeSticker /><CatDoodle /></span></Specimen>
-              <Specimen label="Vine · the menu of this page: hover it" tag="one-off" wide><div className="vine-demo"><VineNav label="Example navigation" /></div></Specimen>
             </div>
           </Sub>
         </Section>
@@ -341,7 +341,7 @@ export default function DesignSystem() {
             </div>
           </Sub>
 
-          <Sub id="navigation" title="Navigation" tag="core" note="There is no menu on the desk: the main sheet lists the pages, and the things in the pile open themselves. Case studies have a way back to Work in the header, and the swallow in the corner leads to this page.">
+          <Sub id="navigation" title="Navigation" tag="core" note="There is no menu on the desk: the main sheet lists the pages, and the things in the pile open themselves. Case studies have a way back to Work in the header, and the swallow in the corner leads to this page, which has the Back tab.">
             <div className="ds-grid">
               <Specimen label="Contents · first page of a notebook" wide>
                 <ol className={`notebook__contents ds-contents ${courier.className}`}>

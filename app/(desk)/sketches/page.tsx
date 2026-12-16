@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 
 // What is on this paper lives in app/sketches/sketches-view.tsx
 export default function Sketches() {
-  return null;
+  return <div aria-hidden="true" />; // the top of the page, see layout.tsx
 }

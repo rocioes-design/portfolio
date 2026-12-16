@@ -8,6 +8,7 @@ import { EngravedBorder } from "../components/ui/engraved-border";
 import { Paperclip } from "./about/paperclip";
 import { Cover } from "./notebook/cover";
 import { Notebook, type NotebookData } from "./notebook/notebook";
+import { BackLink } from "./back-link";
 import { courier, oranienbaum, prata } from "./paper-fonts";
 import { OpenParcel, Parcel } from "./parcel/parcel";
 import "./home-papers.css";
@@ -39,15 +40,6 @@ const FLY_IN = 400, FLY_OUT = 340;
 // The parcel is a small surprise, seen once or twice, so it takes its time: it flies, and then unwraps
 const PARCEL_FLY = 540, UNWRAP = 1200, WRAP = 760;
 const SLIDE = "cubic-bezier(.45,0,.55,1)", GLIDE = "cubic-bezier(.3,.7,.2,1)";
-
-function BackLink({ ref }: { ref?: Ref<HTMLAnchorElement> }) {
-  return (
-    <Link ref={ref} href="/" scroll={false}>
-      <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M24 9.6C17 7.8 10 8.2 2.4 9.2M9 2.4C7.4 5.4 5.2 7.8 2.2 9.2c3 1 5.6 3 7.4 6" /></svg>
-      <span>Back</span>
-    </Link>
-  );
-}
 
 // What a paper's own measures grow from and to while it travels (see desk.css)
 const MEASURES = ["--ruling", "--rule"];
@@ -283,7 +275,7 @@ export function Desk({ views }: { views: Views }) {
 
           {THINGS.map((id) => (shown === id || leaving === id) && (
             <article className={`desk__thing desk__thing--${id}`} key={id} ref={(el) => { things.current[id] = el; }} inert={shown !== id || phase === "closing"}>
-              <div className={`open-sheet__back ${courier.className}`}><BackLink ref={shown === id ? back : undefined} /></div>
+              <div className={`open-sheet__back ${courier.className}`}><BackLink scroll={false} ref={shown === id ? back : undefined} /></div>
               {id === "bits-and-pieces"
                 ? <OpenParcel>{views[id].contents}</OpenParcel>
                 : <Notebook {...views[id].book} still={shown === id && phase === "opening"} />}
@@ -292,7 +284,7 @@ export function Desk({ views }: { views: Views }) {
           {shown === "about" && (
             <article className="open-sheet open-sheet--about" ref={sheet} inert={phase === "closing"}>
               <div className="face face--about" aria-hidden="true" />
-              <div className={`open-sheet__back ${courier.className}`}><BackLink ref={back} /></div>
+              <div className={`open-sheet__back ${courier.className}`}><BackLink scroll={false} ref={back} /></div>
               <div className={`open-sheet__content ${courier.className}`}>
                 {/* Keeps the writing clear of the photo, which stays clipped to the corner */}
                 <div className="open-sheet__photo-gap" aria-hidden="true" />

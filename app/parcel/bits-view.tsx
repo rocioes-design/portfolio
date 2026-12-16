@@ -16,15 +16,15 @@ type Bit = { wide: Place; phone: Place; tilt: number } & (
 const bits: Bit[] = [
   { kind: "book", src: "/media/about/the-aleph.jpg", alt: "Cover of The Aleph and Other Stories by Jorge Luis Borges", wide: [88, 176, 158], phone: [16, 84, 92], tilt: -4 },
   { kind: "book", src: "/media/about/infinite-jest.png", alt: "Cover of Infinite Jest by David Foster Wallace", wide: [498, 48, 152], phone: [250, 72, 92], tilt: 5 },
-  { kind: "stamp", src: "/media/about/balcony-cat.png", alt: "A man holding a tabby and white cat on a sunny balcony", wide: [716, 66, 196], phone: [236, 206, 112], tilt: 4 },
+  { kind: "stamp", src: "/media/about/balcony-cat.png", alt: "A man holding a tabby and white cat on a sunny balcony", caption: "My boyfriend with my cat", wide: [706, 22, 200], phone: [236, 190, 116], tilt: 4 },
   { kind: "stamp", src: "/media/about/stardew-valley.png", alt: "Stardew Valley title art with a farm and a barn", caption: "My favorite game", landscape: true, wide: [48, 420, 270], phone: [6, 230, 126], tilt: -7 },
   { kind: "stamp", src: "/media/about/me.webp", alt: "Rocío standing in front of a bookshelf", caption: "Me", wide: [276, 168, 216], phone: [116, 92, 120], tilt: 3 },
-  { kind: "stamp", src: "/media/about/workspace.jpg", alt: "A desk with a monitor and an office chair by a window", caption: "My workspace", wide: [886, 236, 212], phone: [230, 356, 120], tilt: -5 },
-  { kind: "stamp", src: "/media/about/leia.jpg", alt: "Leia, a tabby and white cat, sitting in the sun", caption: "My cat Leia", wide: [540, 322, 214], phone: [130, 300, 118], tilt: -3 },
-  { kind: "stamp", src: "/media/about/cactus.png", alt: "A tall cactus under a blue sky with clouds", wide: [752, 416, 184], phone: [14, 396, 108], tilt: 6 },
-  { kind: "sticker", sticker: "mate", wide: [370, 494, 142], phone: [136, 494, 76], tilt: -8 },
+  { kind: "stamp", src: "/media/about/workspace.jpg", alt: "A desk with a monitor and an office chair by a window", caption: "My workspace", wide: [908, 262, 208], phone: [234, 394, 116], tilt: -5 },
+  { kind: "stamp", src: "/media/about/leia.jpg", alt: "Leia, a tabby and white cat, sitting in the sun", caption: "My cat Leia", wide: [500, 338, 212], phone: [118, 336, 112], tilt: -3 },
+  { kind: "stamp", src: "/media/about/cactus.png", alt: "A tall cactus under a blue sky with clouds", wide: [734, 404, 184], phone: [8, 396, 104], tilt: 6 },
+  { kind: "sticker", sticker: "mate", wide: [348, 506, 140], phone: [140, 516, 74], tilt: -8 },
   { kind: "sticker", sticker: "coffee", wide: [950, 106, 130], phone: [32, 556, 74], tilt: 8 },
-  { kind: "sticker", sticker: "cat", wide: [946, 588, 120], phone: [242, 566, 84], tilt: -4 },
+  { kind: "sticker", sticker: "cat", wide: [946, 588, 120], phone: [246, 574, 80], tilt: -4 },
 ];
 
 const STICKERS = { mate: MateSticker, coffee: CoffeeSticker, cat: CatDoodle };

@@ -151,3 +151,7 @@
 .crumb__here{color:var(--ink)}
 @media(max-width:700px){.crumb{margin-left:8px;padding-left:8px}.crumb__sep,.crumb__here{display:none}}
 @media(prefers-reduced-motion:reduce){.crumb__back span{transition:none}}
+
+/* The header keeps its height without a nav in it */
+.site-header{min-height:60px}
+@media(max-width:700px){.site-header{min-height:48px}}

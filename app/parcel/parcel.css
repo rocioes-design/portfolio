@@ -76,7 +76,7 @@
 .bit--landscape img{aspect-ratio:250/172}
 .bit--book img{aspect-ratio:168/259}
 .bit .about-stamp__paper{--r:.44cqw}
-.bit figcaption{padding:.9cqw 0 .35cqw;font-size:max(10px,1.3cqw);line-height:1.2;text-align:center}
+.bit figcaption{padding:.9cqw 0 .35cqw;text-wrap:balance;font-size:max(10px,1.3cqw);line-height:1.2;text-align:center}
 .bit--sticker{filter:none;pointer-events:none}
 @media(hover:hover){.bit:hover{z-index:1;transform:translateY(-6px) rotate(0) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.bit{transition:none}}
