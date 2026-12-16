@@ -1,0 +1,134 @@
+/* Work and Sketches: leather ring binders lying on the desk, over the pile (see notebook.tsx) */
+.notebook{--cover:36px;--bar:26px;--w:min(1140px,calc(100vw - 120px));--page:calc((var(--w) - var(--cover)*2 - var(--bar))/2);--h:640px;--turn:400ms;position:relative;width:var(--w);color:var(--brown)}
+.notebook__binder{position:relative;width:var(--w);height:calc(var(--h) + var(--cover)*2)}
+.notebook__cover{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(var(--into),rgba(0,0,0,.16) 30px,rgba(255,255,255,.05) 42px,rgba(0,0,0,.3) 44px,transparent 46px),var(--leather) 0 0/420px 420px,var(--leather-base);box-shadow:inset 0 2px 2px rgba(255,220,190,.16),inset 0 -3px 5px rgba(10,4,2,.45),0 2px 3px rgba(50,30,15,.35),0 18px 44px rgba(60,38,18,.3)}
+.notebook__cover--left{--into:270deg;left:0;border-radius:16px 0 0 16px}
+.notebook__cover--right{--into:90deg;right:0;border-radius:0 16px 16px 0}
+/* Stitching */
+.notebook__cover::before{content:"";position:absolute;top:9px;bottom:9px;left:0;right:0;border:1.5px dashed var(--stitch);box-shadow:0 0 0 1.5px rgba(20,8,4,.2),inset 0 0 0 1.5px rgba(20,8,4,.2);clip-path:inset(-2px)}
+.notebook__cover--left::before{left:9px;border-right:0;border-radius:9px 0 0 9px}
+.notebook__cover--right::before{right:9px;border-left:0;border-radius:0 9px 9px 0}
+
+/* The sheets lying under the open ones show as thin edges on the outer side */
+.notebook__stack,.notebook__page--still,.notebook__leaf{position:absolute;top:var(--cover);width:var(--page);height:var(--h)}
+.notebook__stack{border-radius:7px;background:#EFE7D8}
+.notebook__stack--left,.notebook__page--still{left:var(--cover)}
+.notebook__stack--right,.notebook__leaf{left:calc(var(--cover) + var(--page) + var(--bar))}
+.notebook__stack--left{box-shadow:-2px 1px 0 #D8CBB4,-3px 2px 0 #F3ECDF,-5px 3px 0 #CFC1A8,-6px 4px 0 #EFE7D8,-8px 8px 12px rgba(12,5,2,.55)}
+.notebook__stack--right{box-shadow:2px 1px 0 #D8CBB4,3px 2px 0 #F3ECDF,5px 3px 0 #CFC1A8,6px 4px 0 #EFE7D8,8px 8px 12px rgba(12,5,2,.55)}
+
+/* Turning: a sheet rotates around the middle of the rings. It changes places in the stack halfway, when it
+   stands upright, so the easing has to be symmetrical. */
+.notebook__leaf{transform:perspective(2600px) rotateY(0deg);transform-origin:calc(var(--bar)/-2) 50%;transform-style:preserve-3d;transition:transform var(--turn) cubic-bezier(.45,.05,.55,.95) var(--delay,0ms),z-index 0s calc(var(--turn)/2 + var(--delay,0ms))}
+.notebook__leaf[data-turned]{transform:perspective(2600px) rotateY(-180deg)}
+.notebook__page{border-radius:7px;background:url(/media/home/ticket/paper.webp) 0 0/720px 720px,#FBF8F1}
+.notebook__page--front,.notebook__page--back{position:absolute;inset:0;backface-visibility:hidden}
+.notebook__page--back{transform:rotateY(180deg)}
+/* The paper curves down into the rings, and has six punched holes */
+.notebook__page::before{--hole:radial-gradient(circle,#2a1a13 5.2px,rgba(42,26,19,.35) 6px,#0000 7px);content:"";position:absolute;inset:0;border-radius:inherit;background:var(--hole),var(--hole),var(--hole),var(--hole),var(--hole),var(--hole),linear-gradient(var(--into),rgba(74,48,26,.26),rgba(74,48,26,.07) 22px,transparent 64px);background-size:16px 16px,16px 16px,16px 16px,16px 16px,16px 16px,16px 16px,auto;background-repeat:no-repeat;background-position:var(--hx) 12%,var(--hx) 23%,var(--hx) 34%,var(--hx) 66%,var(--hx) 77%,var(--hx) 88%,0 0;pointer-events:none}
+.notebook__page--right{--into:90deg;--hx:10px}
+.notebook__page--left{--into:270deg;--hx:calc(100% - 10px)}
+.notebook__shade{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--into),rgba(60,36,18,.06),rgba(60,36,18,.3));opacity:0;pointer-events:none}
+.notebook__leaf[data-turning] .notebook__shade{animation:notebook-shade var(--turn) linear var(--delay,0ms)}
+@keyframes notebook-shade{50%{opacity:1}}
+
+/* Shutting: the left half and everything on it fold over the right one, around the same line as the sheets.
+   The outside of the cover lies on top once it has come round. */
+.notebook__lid{display:none;position:absolute;top:0;bottom:0;left:calc(50% - 26px);z-index:30;width:calc(50% + 26px);transform:perspective(2600px) rotateY(calc(-180deg*(1 - var(--lid))));transform-origin:26px 50%;backface-visibility:hidden}
+.desk:is([data-phase="opening"],[data-phase="closing"]) .notebook__lid{display:block}
+.desk:is([data-phase="opening"],[data-phase="closing"]) :is(.notebook__cover--left,.notebook__stack--left,.notebook__page--still){transform:perspective(2600px) rotateY(calc(180deg*var(--lid)));backface-visibility:hidden}
+.notebook__cover--left{transform-origin:100% 50%}
+.notebook__stack--left,.notebook__page--still{transform-origin:calc(100% + var(--bar)/2) 50%}
+.desk:is([data-phase="opening"],[data-phase="closing"]) .notebook__leaf{transition:none}
+.desk:is([data-phase="opening"],[data-phase="closing"]) .notebook__leaf[data-turned]{transform:perspective(2600px) rotateY(calc(-180deg*(1 - var(--lid))))}
+.desk[data-phase="opening"] .notebook__turn{visibility:hidden}
+.desk[data-phase="closing"] .notebook__turn{display:none}
+
+/* Dividers: each one belongs to a sheet, and goes to the other side with it */
+.notebook__tab{position:absolute;top:calc(18px + var(--tab)*(var(--h) - 36px)/5);width:30px;height:calc((var(--h) - 36px)/5 - 8px);padding:0;border:0;background:#E6DAC4;box-shadow:inset 0 0 0 1px rgba(120,92,58,.14),0 2px 4px rgba(12,5,2,.4);color:var(--brown);font-size:14px;cursor:pointer;backface-visibility:hidden;transition:background-color var(--dur-fast),color var(--dur-fast)}
+.notebook__tab--front{left:calc(100% - 4px);padding-left:4px;border-radius:0 8px 8px 0}
+.notebook__tab--back{left:calc(100% - 4px);padding-right:4px;border-radius:8px 0 0 8px;transform:rotateY(180deg)}
+.notebook__tab[aria-current]{background:#FBF8F1;color:var(--title)}
+.notebook__tab:hover{background:#F6EFE0;color:var(--title)}
+.notebook__tab:focus-visible{outline:2px solid #E9A15B;outline-offset:2px}
+
+/* Bar and rings */
+.notebook__spine{position:absolute;top:calc(var(--cover) - 16px);bottom:calc(var(--cover) - 16px);left:calc(50% - 9px);z-index:20;width:18px;border-radius:5px;background:linear-gradient(90deg,#4d4537,#b9ad97 22%,#f2ebdc 36%,#8f836d 56%,#5a503f 78%,#3a3327);box-shadow:0 2px 5px rgba(12,5,2,.5);pointer-events:none}
+.notebook__spine::before,.notebook__spine::after{content:"";position:absolute;left:-14px;width:46px;height:18px;background:linear-gradient(90deg,#51483a,#cfc4ae 26%,#f6f0e2 42%,#a3977f 64%,#4b4234);box-shadow:0 1px 3px rgba(12,5,2,.55)}
+.notebook__spine::before{top:-4px;border-radius:50% 50% 8px 8px/70% 70% 30% 30%}
+.notebook__spine::after{bottom:-4px;border-radius:8px 8px 50% 50%/30% 30% 70% 70%}
+.notebook__spine i{position:absolute;left:-15px;width:48px;height:8px;margin-top:-4px;border-radius:5px;background:linear-gradient(#8d8371,#fbf7ec 28%,#b5aa94 52%,#5b5140 82%,#3b3428);box-shadow:0 3px 3px rgba(40,24,12,.35)}
+/* The same heights as the holes in the paper */
+.notebook__spine i:nth-child(1){top:calc(16px + 8px + (var(--h) - 16px)*.12)}
+.notebook__spine i:nth-child(2){top:calc(16px + 8px + (var(--h) - 16px)*.23)}
+.notebook__spine i:nth-child(3){top:calc(16px + 8px + (var(--h) - 16px)*.34)}
+.notebook__spine i:nth-child(4){top:calc(16px + 8px + (var(--h) - 16px)*.66)}
+.notebook__spine i:nth-child(5){top:calc(16px + 8px + (var(--h) - 16px)*.77)}
+.notebook__spine i:nth-child(6){top:calc(16px + 8px + (var(--h) - 16px)*.88)}
+
+/* Sketches are drawn on graph paper */
+.notebook[data-grid] .notebook__page{background:linear-gradient(rgba(86,101,58,.1) 1px,transparent 1px) 0 5px/18px 18px,linear-gradient(90deg,rgba(86,101,58,.1) 1px,transparent 1px) 5px 0/18px 18px,url(/media/home/ticket/paper.webp) 0 0/720px 720px,#FBF8F1}
+
+/* What is written on the pages */
+.notebook__content:focus{outline:none}
+.notebook__content{position:absolute;inset:0;padding:44px 44px 64px;font-size:16px;line-height:26px}
+.notebook__page--left .notebook__content{padding-right:58px}
+.notebook__page--right .notebook__content{padding-left:58px}
+.notebook__title{margin:0;color:var(--title);font-size:38px;font-weight:400;line-height:48px;letter-spacing:.15em;text-transform:uppercase}
+.notebook__intro{margin:12px 0 22px;text-wrap:pretty}
+.notebook__contents{margin:0;padding:0;list-style:none}
+.notebook__contents button{display:flex;align-items:baseline;gap:8px;width:100%;padding:5px 0;border:0;background:none;color:var(--brown);font:inherit;font-size:15px;line-height:24px;text-align:left;cursor:pointer;transition:color var(--dur-fast)}
+.notebook__contents i{flex:1;border-bottom:2px dotted rgba(74,58,46,.38);transform:translateY(-4px)}
+.notebook__contents button:hover{color:var(--title)}
+.notebook__project>h2{margin:0 0 14px;color:var(--title);font:400 31px/1.2 var(--font-oranienbaum),serif}
+.notebook__project>p{margin:16px 0 10px;text-wrap:pretty}
+.notebook__project>:is(a,.notebook__open){display:inline-block;padding:6px 0;border:0;background:none;color:var(--brown);font:inherit;font-size:16px;text-decoration:none;cursor:pointer;transition:color var(--dur-fast)}
+.notebook__project>:is(a,.notebook__open):hover{color:var(--title)}
+.notebook__content :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.notebook__preview{min-height:calc((var(--page) - 102px)*.625 + 21px)}
+.notebook__preview .media-carousel__track{border-radius:6px;box-shadow:0 0 0 1px rgba(90,66,40,.12),0 2px 6px rgba(70,50,25,.14)}
+.notebook__preview .media-carousel__slide{background:#EFE7D8}
+.notebook__preview .media-carousel__arrow{top:calc(50% - 11px);width:34px;height:34px}
+.notebook__preview .sketch-window{border-color:rgba(90,66,40,.2);border-radius:7px;box-shadow:0 2px 6px rgba(70,50,25,.14)}
+.notebook__number{position:absolute;right:0;bottom:22px;left:0;color:rgba(74,58,46,.78);font-size:14px;line-height:20px;text-align:center;pointer-events:none}
+
+/* Page corners */
+.notebook__turn button{position:absolute;bottom:calc(var(--cover) + 10px);left:calc(var(--cover) + 32px);z-index:21;display:flex;align-items:center;gap:9px;padding:12px;border:0;background:none;color:var(--brown);font:inherit;font-size:15px;line-height:20px;cursor:pointer;transition:color var(--dur-fast),opacity var(--dur-fast)}
+.notebook__turn .notebook__next{right:calc(var(--cover) + 32px);left:auto}
+.notebook__turn button:hover{color:var(--title)}
+.notebook__turn button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.notebook__turn button:disabled{visibility:hidden}
+.notebook__turn svg{width:24px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.notebook[data-turning] .notebook__turn button{opacity:0}
+@media(min-width:901px){
+.notebook__next[data-last-spread]{visibility:hidden}
+}
+/* The corner of the sheet lifts a little before it turns */
+@media(min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+.notebook:not([data-turning]):has(.notebook__next:hover) .notebook__leaf[data-top]{transform:perspective(2600px) rotateY(-5deg);transition-duration:200ms,0s;transition-delay:0s}
+}
+
+/* One page at a time: the same binder, seen through a window as wide as the screen */
+@media(max-width:900px){
+.notebook{--cover:26px;--page:min(540px,calc(100vw - 56px));--w:calc(var(--page)*2 + var(--bar) + var(--cover)*2);--edge:calc((100vw - var(--page))/2 - var(--cover));width:100vw}
+.notebook__binder{translate:var(--edge) 0;transition:translate var(--turn) cubic-bezier(.45,.05,.55,.95)}
+.notebook[data-side="right"] .notebook__binder{translate:calc(100vw - var(--w) - var(--edge)) 0}
+.notebook__turn button{left:calc((100vw - var(--page))/2 + 20px)}
+.notebook__turn .notebook__next{right:calc((100vw - var(--page))/2 + 20px)}
+}
+@media(max-width:700px){
+.notebook{--cover:18px;--h:600px;--page:calc(100vw - 44px);--bar:22px}
+.notebook__content{padding:30px 20px 60px;font-size:15px;line-height:23px}
+.notebook__page--left .notebook__content{padding-right:38px}
+.notebook__page--right .notebook__content{padding-left:38px}
+.notebook__title{font-size:29px;line-height:40px;letter-spacing:.1em}
+.notebook__intro{margin:6px 0 12px}
+.notebook__contents button{padding:4px 0;font-size:15px;line-height:24px}
+.notebook__project>h2{margin-bottom:12px;font-size:27px}
+.notebook__preview{min-height:calc((var(--page) - 58px)*.625 + 21px)}
+.notebook__turn button{left:calc((100vw - var(--page))/2 + 8px);bottom:calc(var(--cover) + 8px)}
+.notebook__turn .notebook__next{right:calc((100vw - var(--page))/2 + 8px)}
+.notebook__tab{display:none}
+}
+@media(prefers-reduced-motion:reduce){.notebook *{transition:none!important;animation:none!important}}
+.notebook__sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

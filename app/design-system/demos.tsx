@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FrameFlower } from "../../components/ui/frame-flower";
-import { FluidHoverHighlight, useFluidHover } from "../../components/ui/fluid-hover";
-import { instant, sendExit, sendSpring } from "../../components/ui/motion";
+import { useState, type ReactNode } from "react";
+import { courier } from "../paper-fonts";
+import { Bits } from "../parcel/bits-view";
+import { OpenParcel } from "../parcel/parcel";
 
 // Live specimens that need state: replaying a motion, or a value you can copy
 
@@ -43,44 +42,6 @@ export function Replay({ children, label = "Replay" }: { children: (key: number)
   );
 }
 
-export function MarkerDemo() {
-  return (
-    <Replay>
-      {(key) => <p className="ds-marker-demo framer-bio-title" key={key}><mark className="marker">Product Designer</mark></p>}
-    </Replay>
-  );
-}
-
-// The FAQ answer bubble, with the same spring as the About page
-export function SendDemo() {
-  const reduced = useReducedMotion() ?? false;
-  const [open, setOpen] = useState(true);
-  return (
-    <div className="ds-replay">
-      <div className="ds-replay__stage ds-send-demo">
-        <button type="button" className="about-faq__question" aria-expanded={open} onClick={() => setOpen((o) => !o)}>Are you taking freelance work?</button>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {open && (
-            <motion.div
-              key="answer"
-              className="about-faq__reply"
-              initial={{ opacity: 0, scale: 0.6, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, transition: reduced ? instant : sendExit }}
-              transition={reduced ? instant : sendSpring}
-              style={{ originX: 1, originY: 1 }}
-            >
-              <div className="about-faq__answer"><p>Yes! Email me.</p></div>
-              <span className="about-faq__avatar" aria-hidden="true"><FrameFlower /></span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <button type="button" className="ds-replay__button" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Open"}</button>
-    </div>
-  );
-}
-
 export function WindowDemo() {
   return (
     <Replay>
@@ -89,16 +50,15 @@ export function WindowDemo() {
   );
 }
 
-// The header's gliding hover, on its own
-export function GlideDemo() {
-  const strip = useRef<HTMLDivElement>(null);
-  const hover = useFluidHover(strip, { axis: "x" });
+// The parcel from the desk, unwrapping where it lies
+export function UnwrapDemo() {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="ds-glide" ref={strip} {...hover.handlers}>
-      <FluidHoverHighlight hover={hover} className="ds-glide__hover" />
-      {["Home", "About", "Work", "Sketches"].map((label, i) => (
-        <a key={label} href="#animations" ref={hover.register(i)} data-hovered={hover.active === i || undefined}>{label}</a>
-      ))}
+    <div className="ds-replay">
+      <div className="ds-unwrap" data-open={open} aria-hidden="true" inert>
+        <OpenParcel><div className={`bits ${courier.className}`}><Bits /></div></OpenParcel>
+      </div>
+      <button type="button" className="ds-replay__button" onClick={() => setOpen((o) => !o)}>{open ? "Wrap" : "Unwrap"}</button>
     </div>
   );
 }

@@ -1,0 +1,14 @@
+/* Leather, shared by the closed covers and the open notebook */
+[data-leather="brown"]{--leather:url(/media/notebook/leather-brown.webp);--leather-base:#452920;--stitch:rgba(176,122,88,.5)}
+[data-leather="crimson"]{--leather:url(/media/notebook/leather-crimson.webp);--leather-base:#861423;--stitch:rgba(238,150,140,.42)}
+
+.book-cover{container-type:inline-size}
+.book-cover__leather{position:absolute;inset:0;overflow:hidden;border-radius:1cqw 2.7cqw 2.7cqw 1cqw;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,235,220,.13) 2cqw,rgba(0,0,0,.04) 5cqw,rgba(0,0,0,.36) 7.4cqw,rgba(255,235,220,.1) 8.4cqw,transparent 11cqw),linear-gradient(155deg,rgba(255,230,210,.09),transparent 45%,rgba(0,0,0,.16)),var(--leather) 0 0/70cqw auto,var(--leather-base);box-shadow:inset 0 0 0 .2cqw rgba(20,4,4,.42),inset 0 .5cqw .5cqw rgba(255,225,200,.17),inset 0 -.6cqw .9cqw rgba(10,2,2,.42)}
+/* Stitching */
+.book-cover__leather::before{content:"";position:absolute;inset:1.6cqw 1.6cqw 1.6cqw 10cqw;border:.3cqw dashed var(--stitch);border-radius:1.5cqw;box-shadow:0 0 0 .3cqw rgba(20,4,4,.15),inset 0 0 0 .3cqw rgba(20,4,4,.15)}
+/* The strap that keeps it shut */
+.book-cover__strap{position:absolute;top:43%;right:0;width:17cqw;height:10.5cqw;border-radius:5.2cqw 0 0 5.2cqw;background:linear-gradient(rgba(255,230,210,.14),transparent 30%,rgba(0,0,0,.2)),var(--leather) 10cqw 10cqw/70cqw auto,var(--leather-base);box-shadow:0 .5cqw 1.1cqw rgba(15,3,3,.5),inset 0 0 0 .2cqw rgba(20,4,4,.4)}
+.book-cover__strap::before{content:"";position:absolute;inset:1.1cqw 0 1.1cqw 1.1cqw;border:.28cqw dashed var(--stitch);border-right:0;border-radius:4.2cqw 0 0 4.2cqw}
+.book-cover__strap::after{content:"";position:absolute;top:50%;left:3.4cqw;width:4.4cqw;height:4.4cqw;margin-top:-2.2cqw;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff6da,#d3b36d 34%,#8d6a2f 72%,#5d431a);box-shadow:0 .3cqw .6cqw rgba(15,3,3,.6)}
+/* Stamped in gold */
+.book-cover__title{position:absolute;right:0;bottom:9.5cqw;left:8.4cqw;color:var(--gold);font-size:8.6cqw;line-height:1.1;letter-spacing:.15em;text-indent:.15em;text-align:center;text-transform:uppercase;text-shadow:0 -.12cqw .1cqw rgba(30,5,5,.6),0 .14cqw .1cqw rgba(255,232,196,.22)}

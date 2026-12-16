@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { FlowerLogo } from "../components/ui/bloom-logo";
 import { SignatureReveal } from "../components/ui/signature-reveal";
+import { SwallowLogo } from "../components/ui/swallow-logo";
 import { VineNav } from "../components/ui/vine-nav";
 
-// The home page has no nav (the lace cloth lists the pages); inner pages get the vine.
+// The home page has no nav (its main sheet lists the pages, and an open paper has its own way back); inner pages get the vine.
 // Case studies pass `crumb` (the project name) to show a way back: "← Work / Mimo".
 export function Header({ nav = true, crumb }: { nav?: boolean; crumb?: string }) {
   return (<>
     <header className="site-header">
       <a className="skip-link" href="#content">Skip to content</a>
-      {/* The flower opens the design system; the name goes home */}
+      {/* The swallow opens the design system; the name goes home */}
       <div className="identity">
         <Link className="identity__logo" href="/design-system" aria-label="Design system" title="Design system">
-          <FlowerLogo />
+          <SwallowLogo />
         </Link>
         <Link className="identity__name" href="/">
           <span>Rocío Espinosa</span>
@@ -46,7 +46,7 @@ export function Footer() {
         <SignatureReveal />
       </div>
       <div className="footer-links">
-        <small>Site set in EB Garamond, Averia Serif Libre and Segoe UI</small>
+        <small>Site set in Prata, Oranienbaum, Courier Prime, Homemade Apple and Segoe UI</small>
         <small>Last updated {lastUpdated}</small>
       </div>
     </footer>

@@ -1,0 +1,168 @@
+/* The desk: a pile of papers, and whichever one lies in front (motion in desk.tsx).
+   The open paper shares the pile's grid cell, over the main sheet and under the photo. */
+.desk{overflow-x:clip}
+.papers{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
+.papers__pile,.open-sheet{grid-area:1/1;min-width:0}
+.papers__pile{position:relative;align-self:start}
+.paper--photo{z-index:5}
+.desk-footer{padding-top:50px}
+
+/* Faces: shared by a small paper in the pile and the same paper once it is open */
+/* Measures that change on the way to the front: the ruling of the About paper grows with its text, and
+   --lid shuts a notebook or wraps the parcel (1), or opens it (0). desk.tsx animates them. */
+@property --lid{syntax:"<number>";inherits:true;initial-value:0}
+@property --ruling{syntax:"<length>";inherits:true;initial-value:30px}
+@property --rule{syntax:"<length>";inherits:true;initial-value:110px}
+/* In the pile a paper is drawn at --s of its size in front; --px and --py shift the writing to where it shows */
+.paper--ledger{--s:.7;--py:0px;--ruling:calc(30px*var(--s));--rule:calc((110px - var(--py))*var(--s))}
+.paper--ticket{--stub:78px;--s:.66;--px:54px;--py:26px}
+.peek{position:absolute;top:0;left:0;width:100cqw;transform:scale(var(--s)) translate(var(--px,0px),calc(var(--py,0px)*-1));transform-origin:0 0;color:var(--brown)}
+.paper .face{overflow:hidden}
+.peek::before{content:none!important}
+.paper__link{position:absolute;inset:0;border-radius:8px}
+.paper__link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.paper[data-lifted] .paper__link{pointer-events:none}
+@media(hover:hover){
+.paper{transition:translate var(--dur-moderate) var(--ease)}
+.paper--ledger:has(.paper__link:hover){translate:-10px -2px}
+.paper--ticket:has(:is(.paper__link,.work-peek a):hover){translate:-5px 5px}
+.paper--work:has(.paper__link:hover){translate:12px 4px}
+.paper--sketches:has(.paper__link:hover){translate:2px 12px}
+.paper--parcel:has(.paper__link:hover){translate:8px -8px}
+.peek--over a:hover{scale:1.06}
+.paper--sheet:has(>.paper__link:hover){translate:-8px -6px}
+}
+/* Printed on the ticket */
+.ticket__title{position:absolute;top:66px;left:90px;margin:0;color:var(--ink);font-size:37px;font-weight:400;line-height:76px;white-space:nowrap;-webkit-text-stroke:1px currentColor;transform:rotate(-2deg);transform-origin:0 50%}
+.work-peek{position:absolute;top:146px;left:92px;display:flex;flex-wrap:wrap;gap:14px;width:500px;font-size:19px;line-height:28px}
+.work-peek p{width:100%;margin:0}
+/* Lies over the link that covers the whole ticket, so the icons can go to the store */
+.peek--over{pointer-events:none}
+.peek--over a{display:block;border-radius:17px;pointer-events:auto;transition:scale var(--dur-fast) var(--ease)}
+.peek--over a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.work-peek img{display:block;width:72px;height:72px;border-radius:17px;box-shadow:0 1px 2px rgba(70,50,25,.25),0 3px 8px rgba(70,50,25,.16)}
+
+.face{position:relative;height:100%}
+.face--about{background:url(/media/home/card.webp) 0 0/100% 100% no-repeat;-webkit-mask:radial-gradient(circle at 36px 50%,#0000 8.5px,#000 9.2px) 0 0/100% 50%;mask:radial-gradient(circle at 36px 50%,#0000 8.5px,#000 9.2px) 0 0/100% 50%}
+/* The ruling leaves a blank heading at the top, and stops short of the worn edges */
+.face--about::before{content:"";position:absolute;inset:var(--rule) 5px calc(var(--ruling) + 10px);background:repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px),rgba(74,58,46,.2) calc(var(--ruling) - 1px) var(--ruling))}
+.face--ticket{--notch:radial-gradient(circle at var(--stub) 0,#0000 8px,#000 8.6px);--notch-end:radial-gradient(circle at var(--stub) 100%,#0000 8px,#000 8.6px);overflow:hidden;border-radius:10px;background:url(/media/home/ticket/paper.webp) 0 0/720px 720px,#FCFAF5;mask:var(--notch) intersect,var(--notch-end) intersect,url(/media/home/ticket/cut-t.webp) 0 0/720px 10px repeat-x exclude,url(/media/home/ticket/cut-b.webp) 0 100%/720px 10px repeat-x exclude,url(/media/home/ticket/cut-l.webp) 0 0/10px 720px repeat-y exclude,url(/media/home/ticket/cut-r.webp) 100% 0/10px 720px repeat-y exclude,linear-gradient(#000 0 0)}
+/* The thickness of the edges, over the stub and the barcode and under the writing. Drawn at a fixed size, so they don't stretch as the ticket grows. */
+.face__wear{position:absolute;inset:0;background:url(/media/home/ticket/edge-t.webp) 0 0/720px 12px repeat-x,url(/media/home/ticket/edge-b.webp) 0 100%/720px 12px repeat-x,url(/media/home/ticket/edge-l.webp) 0 0/12px 720px repeat-y,url(/media/home/ticket/edge-r.webp) 100% 0/12px 720px repeat-y}
+.face__stub{position:absolute;inset:0 auto 0 0;width:var(--stub);background:url(/media/home/ticket/flakes.webp) 0 0/80px 720px repeat-y,var(--paper-grain),linear-gradient(90deg,rgba(255,255,255,.1),transparent 60%),#D9822B;border-right:2px dotted rgba(74,56,38,.45)}
+.face__barcode{position:absolute;top:22px;right:22px;width:112px;height:34px;background:repeating-linear-gradient(90deg,var(--brown) 0 2px,transparent 2px 5px,var(--brown) 5px 6px,transparent 6px 8px,var(--brown) 8px 11px,transparent 11px 13px);opacity:.82}
+
+/* The open paper: the main sheet's place and width, as tall as it needs to be */
+.open-sheet{position:relative;z-index:2;color:var(--brown)}
+.open-sheet>.face{position:absolute;inset:0;height:auto}
+/* Same shadow in the pile and in front. Box shadows, because with a filter on a tilted paper Chrome
+   sometimes leaves out a line of its text */
+.paper:is([data-paper],[data-thing],.paper--ticket){filter:none}
+.paper:is([data-paper],.paper--ticket)::before,.open-sheet::before{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:0 1px 2px rgba(70,50,25,.24),0 8px 28px rgba(70,50,25,.17)}
+/* A plain backing, so no stray letters from the sheet behind show through the punched holes */
+.paper--ledger[data-paper]::before,.open-sheet--about::before{inset:6px;border-radius:14px;background:#EAE0CB}
+/* Under the ticket's chipped edges */
+.paper--ticket[data-paper]::before{inset:3px}
+.open-sheet__content{position:relative;padding:72px 56px 80px}
+.open-sheet__photo-gap{float:right;width:140px;height:288px;margin-left:20px}
+/* With another paper in front, the main sheet slips back and tilts, so it still shows */
+.paper--sheet{transition:transform 340ms cubic-bezier(.3,.7,.2,1),translate var(--dur-moderate) var(--ease)}
+.desk:is([data-phase="opening"],[data-phase="open"]) .paper--sheet{transform:translate(-40px,-20px) rotate(-3deg)}
+
+.open-sheet__title{margin:0;color:var(--title);font-size:40px;font-weight:400;line-height:60px;letter-spacing:.15em;text-transform:uppercase}
+/* Back to the pile: a tab on the edge of the paper, in reach while a long one scrolls */
+.open-sheet__back{position:absolute;top:40px;right:100%;bottom:40px;z-index:1}
+.open-sheet__back a{position:sticky;top:20px;display:flex;align-items:center;gap:8px;padding:10px 12px 9px;border-radius:4px 0 0 4px;background:#FCF8EF;box-shadow:-1px 1px 2px rgba(70,50,25,.22),-4px 5px 12px rgba(70,50,25,.14);color:var(--brown);font-size:15px;line-height:1.4;text-decoration:none;transition:color var(--dur-fast)}
+.open-sheet__back svg{flex:none;width:24px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-moderate) var(--ease)}
+.open-sheet__back a:hover{color:var(--title)}
+.open-sheet__back a:hover svg{transform:translateX(-3px)}
+.open-sheet__back a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* While a paper travels, the small one from the pile stands in for the open one, writing and all */
+.desk:is([data-phase="opening"],[data-phase="closing"]) .open-sheet>.face,
+.desk:is([data-phase="opening"],[data-phase="closing"]) .open-sheet::before,
+.desk:is([data-phase="opening"],[data-phase="closing"]) .open-sheet>.open-sheet__content{visibility:hidden}
+.desk[data-phase="open"] .paper[data-lifted]{visibility:hidden}
+/* The large notebook or parcel takes over from the small one for the whole trip */
+.paper[data-thing][data-lifted]{visibility:hidden}
+.desk[data-phase="opening"] .open-sheet__back{animation:desk-fade 160ms ease-out 260ms both}
+.desk[data-phase="opening"] .desk__thing--bits-and-pieces .open-sheet__back{animation-delay:1500ms}
+.desk[data-phase="closing"] .open-sheet__back{animation:desk-fade 90ms ease-in reverse both}
+@keyframes desk-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.desk *{animation:none!important}.paper,.open-sheet__back svg{transition:none}}
+
+/* An open notebook, or the parcel. It is as wide as the screen allows, so it is placed against the screen and not against the pile. */
+.desk__thing{--pile-space:96px;grid-area:1/1;position:relative;z-index:6;justify-self:start;align-self:start;margin:34px 0 0 calc((100cqw + var(--pile-space) - 100vw)/2 + (100vw - min(1140px,100vw - 120px))/2);filter:none}
+.desk__thing .open-sheet__back{top:auto;right:auto;bottom:calc(100% - 4px);left:44px;z-index:0}
+.desk__thing .open-sheet__back a{position:static;padding:8px 14px 12px 12px;border-radius:5px 5px 0 0}
+.desk__thing .open-sheet__back span{position:static;width:auto;height:auto;clip-path:none}
+/* The pile makes room, so every paper still looks out from under it */
+.desk:is([data-front],[data-phase="closing"]) .paper:not(.paper--sheet){transition:translate 340ms cubic-bezier(.3,.7,.2,1),rotate 340ms cubic-bezier(.3,.7,.2,1)}
+/* The photo is clipped to the main sheet, so it slips back with it, around the same middle. With About
+   in front it is clipped to that one, and stays. */
+@media(min-width:701px){
+.paper--photo{transform-origin:calc(100% - var(--over) - var(--sheet-w)/2) var(--sheet-mid)}
+.desk[data-front="thing"] .paper--photo{translate:-40px -20px;rotate:-3deg}
+}
+@media(min-width:901px){
+.desk[data-front="thing"] .paper--ledger{translate:-96px 40px}
+.desk[data-front="thing"] .paper--ticket{translate:-76px 34px}
+.desk[data-front="thing"] .paper--work{translate:118px 40px}
+.desk[data-front="thing"] .paper--sketches{translate:30px 64px}
+.desk[data-front="thing"] .paper--parcel{translate:84px -16px}
+}
+
+/* About: everything on the page is a multiple of --ruling, so the text sits on the ruled lines */
+.open-sheet--about .open-sheet__content{--ruling:30px;padding:calc(var(--ruling)*3) 56px calc(var(--ruling)*3) 92px}
+.about-sheet__meta{display:flex;align-items:center;gap:8px;margin:0 0 var(--ruling);font-size:15px;line-height:var(--ruling)}
+.about-sheet__meta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.about-sheet__text{font-size:17px;line-height:var(--ruling);text-wrap:pretty}
+.about-sheet__text p{margin:0 0 var(--ruling)}
+.about-sheet__text p:last-child{margin:0}
+.about-sheet__initial{float:left;width:108px;height:108px;margin:4px 16px 0 0}
+
+
+/* Tablets: the photo comes further in, and the tab keeps only its arrow */
+@media(max-width:1120px){
+.desk__thing{--pile-space:56px}
+.paper--ticket{--s:.62;--px:58px;--py:32px}
+.work-peek{width:370px;line-height:26px}
+.face__barcode{right:18px;width:84px}
+.open-sheet__content{padding-inline:44px}
+.open-sheet__photo-gap{width:104px;height:234px}
+.open-sheet--about .open-sheet__content{padding-left:78px;padding-right:44px}
+}
+@media(max-width:900px){.desk__thing{margin-left:calc((100cqw + var(--pile-space) - 100vw)/2)}.desk__thing--bits-and-pieces{margin-left:calc((100cqw + var(--pile-space) - 100vw)/2 + 20px)}.desk__thing .open-sheet__back{left:calc((100vw - min(540px,100vw - 44px))/2)}}
+@media(max-width:860px){
+.open-sheet__back a{padding-inline:8px}
+.open-sheet__back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:700px){
+.face--about{background-image:url(/media/home/card-phone.webp);-webkit-mask-image:radial-gradient(circle at 22px 50%,#0000 6.5px,#000 7.2px);mask-image:radial-gradient(circle at 22px 50%,#0000 6.5px,#000 7.2px)}
+.open-sheet{--ruling:26px;--rule:200px}
+/* The writing starts low on an open paper here, to clear the photo; in the pile it moves up to show */
+.paper--ledger{--s:.74;--py:176px;--ruling:calc(26px*var(--s));--rule:calc((200px - var(--py))*var(--s))}
+.paper--ticket{--stub:52px;--s:.64;--px:66px;--py:166px}
+.ticket__title{top:172px;left:34px;font-size:27px;line-height:68px;-webkit-text-stroke-width:.8px}
+.work-peek{top:240px;left:36px;gap:12px;width:290px;font-size:18px;line-height:25px}
+.face__barcode{top:16px;right:16px;width:78px;height:24px}
+.desk-footer{padding-top:50px}
+.desk__thing{--pile-space:0px;margin-top:66px}
+.desk__thing--bits-and-pieces{margin-left:calc((100cqw - 100vw)/2 + 12px)}
+.desk[data-front="thing"] :is(.paper--photo,.paper--parcel){translate:0 -52px}
+.desk:is([data-phase="opening"],[data-phase="open"]) .paper--sheet{transform:translate(-8px,-12px) rotate(-2.4deg)}
+/* The way back moves onto the paper, beside the photo, and the writing starts below both */
+.open-sheet__back{top:24px;right:auto;bottom:24px;left:20px}
+.open-sheet__back a{top:12px;padding:9px 14px 8px 11px;border-radius:3px;box-shadow:0 1px 1px rgba(70,50,25,.2),0 4px 10px rgba(70,50,25,.14)}
+.open-sheet__back span{position:static;width:auto;height:auto;clip-path:none}
+.open-sheet--about .open-sheet__back{left:44px}
+.open-sheet__photo-gap{display:none}
+.open-sheet__content{padding:182px 20px 56px}
+.open-sheet--about .open-sheet__content{--ruling:26px;padding:calc(var(--ruling)*7) 24px calc(var(--ruling)*3) 50px}
+.desk .framer-home{width:min(420px,calc(100% - 36px))}
+.open-sheet__title{font-size:29px;line-height:52px;letter-spacing:.1em}
+.about-sheet__meta{font-size:14px}
+.about-sheet__text{font-size:15px}
+.about-sheet__initial{width:72px;height:72px;margin:2px 12px 0 0}
+}
+@media(max-width:375px){.paper--ticket{--s:.56;--px:74px}}

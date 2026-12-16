@@ -19,9 +19,9 @@
 
 .vine-nav ol{margin:0;padding:0;list-style:none}
 .vine-nav li{position:absolute;top:var(--y);left:var(--x);transform:translateX(-50%)}
-:is(.site-header,.vine-demo) .vine-nav a{position:relative;display:block;min-width:0;height:auto;padding:2px 4px;border:0;border-radius:3px;color:#5b4f43;font:400 16px/1.2 var(--font-garamond),Garamond,serif;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;transition:color var(--dur-fast)}
-:is(.site-header,.vine-demo) .vine-nav a:hover{color:#161412}
-:is(.site-header,.vine-demo) .vine-nav a[aria-current="page"]{color:#161412}
+:is(.site-header,.vine-demo) .vine-nav a{position:relative;display:block;min-width:0;height:auto;padding:2px 4px;border:0;border-radius:3px;color:var(--brown);font:400 16px/1.2 var(--font-oranienbaum),serif;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;transition:color var(--dur-fast)}
+:is(.site-header,.vine-demo) .vine-nav a:hover{color:var(--ink)}
+:is(.site-header,.vine-demo) .vine-nav a[aria-current="page"]{color:var(--ink)}
 /* A small seed under the current page, so it isn't marked by color alone */
 :is(.site-header,.vine-demo) .vine-nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:-4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8E6E4F}
 :is(.site-header,.vine-demo) .vine-nav a:focus-visible{outline:2px solid #6F5339;outline-offset:2px}
@@ -29,7 +29,7 @@
 /* Phones: the vine is cropped to its right end and the links drop down as a small linen card */
 @media(max-width:700px){
   :is(.site-header,.vine-demo) .vine-nav{flex-basis:150px}
-  .vine-nav__menu{position:absolute;right:30px;bottom:2px;z-index:2;display:block;padding:4px 7px;border:0;border-radius:3px;background:var(--paper);color:#5b4f43;font:italic 400 15px/1 var(--font-garamond),Garamond,serif;cursor:pointer}
+  .vine-nav__menu{position:absolute;right:30px;bottom:2px;z-index:2;display:block;padding:4px 7px;border:0;border-radius:3px;background:var(--paper);color:var(--brown);font:400 15px/1 var(--font-oranienbaum),serif;cursor:pointer}
   .vine-nav__menu:focus-visible{outline:2px solid #6F5339;outline-offset:2px}
   .vine-nav__plant{clip-path:inset(-10px 0 -40px 210px)}
   .vine-nav ol{position:absolute;top:calc(100% + 6px);right:0;z-index:20;display:grid;gap:2px;min-width:150px;padding:10px;border-radius:6px;background:#EFE8DB;box-shadow:0 1px 1px rgba(90,70,45,.18),0 10px 22px rgba(90,70,45,.13);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--dur-fast),transform var(--dur-moderate) cubic-bezier(.2,.8,.2,1),visibility 0s var(--dur-fast)}

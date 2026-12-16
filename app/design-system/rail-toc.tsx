@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { FrameFlower } from "../../components/ui/frame-flower";
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from "framer-motion";
+import { Swallow } from "../../components/ui/swallow-logo";
 import { FluidHoverHighlight, useFluidHover } from "../../components/ui/fluid-hover";
 
 // Adapted from Rare UI's Rail TOC: a rail runs through a dot for every heading, solid up to where
-// you are and dashed after. The Bloom mark rides the rail and rolls as it travels.
+// you are and dashed after. The swallow rides the rail.
 export type TocItem = { id: string; label: string; depth?: number };
 
 const RAIL_X = 6;
@@ -86,7 +86,6 @@ export function RailToc({ items, title = "Overview" }: { items: TocItem[]; title
   const y = useMotionValue(0);
   const filled = useMotionValue(0);
   // One full turn every 60px of rail
-  const spin = useTransform(distance, (l) => (reduced ? 0 : (l / 60) * 360));
 
   const pose = useCallback((l: number) => {
     const p = path.current;
@@ -219,8 +218,8 @@ export function RailToc({ items, title = "Overview" }: { items: TocItem[]; title
           </svg>
         )}
         {geometry && (
-          <motion.span className="rail-toc__bloom" style={{ x, y, rotate: spin }} aria-hidden="true">
-            <FrameFlower />
+          <motion.span className="rail-toc__bird" style={{ x, y }} aria-hidden="true">
+            <Swallow />
           </motion.span>
         )}
         <FluidHoverHighlight hover={hover} className="rail-toc__hover" />

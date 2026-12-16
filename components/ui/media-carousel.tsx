@@ -8,9 +8,10 @@ export type CarouselMedia = { type: "image" | "video"; src: string; alt: string 
 // Swipeable, snap-scrolling carousel. Videos play only while they are on screen,
 // and not at all (controls instead) for visitors who prefer reduced motion.
 // `aspectRatio` (e.g. "1916 / 898") overrides the default 16:10 frame to fit unusually shaped media.
+// `idle` keeps the videos still while the carousel is covered by something else.
 // With `onSelect`, each slide is a button (e.g. to open the project in a window at that slide).
-export function MediaCarousel({ media, label, aspectRatio, onSelect, selectLabel = "View project" }: {
-  media: CarouselMedia[]; label: string; aspectRatio?: string; onSelect?: (index: number) => void; selectLabel?: string;
+export function MediaCarousel({ media, label, aspectRatio, onSelect, selectLabel = "View project", idle = false }: {
+  media: CarouselMedia[]; label: string; aspectRatio?: string; onSelect?: (index: number) => void; selectLabel?: string; idle?: boolean;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -32,7 +33,7 @@ export function MediaCarousel({ media, label, aspectRatio, onSelect, selectLabel
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || reducedMotion) return;
+    if (!track || reducedMotion || idle) return;
     const observer = new IntersectionObserver(
       (entries) => entries.forEach(({ target, isIntersecting }) => {
         const video = target as HTMLVideoElement;
@@ -42,8 +43,8 @@ export function MediaCarousel({ media, label, aspectRatio, onSelect, selectLabel
       { threshold: 0.6 },
     );
     track.querySelectorAll("video").forEach((video) => observer.observe(video));
-    return () => observer.disconnect();
-  }, [reducedMotion]);
+    return () => { observer.disconnect(); track.querySelectorAll("video").forEach((video) => video.pause()); };
+  }, [reducedMotion, idle]);
 
   const togglePaused = () => {
     const next = !pausedRef.current;

@@ -1,4 +1,4 @@
-// Illustrations for the About page collage. Stickers draw their silhouette first
+// Illustrations for the parcel. Stickers draw their silhouette first
 // with a thick white stroke, which reads as the die-cut sticker border.
 
 export function MateSticker() {

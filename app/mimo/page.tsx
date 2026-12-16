@@ -21,7 +21,7 @@ const meta = [
   ["Project", "Self-initiated, real product"],
   ["Role", "Product designer & builder, with a team of AI agents"],
   ["Platform", "Android first, iOS soon"],
-  ["Year", "2026 · in development"],
+  ["Year", "2026"],
   ["Disciplines", "Product design · Brand · UX writing · Illustration direction"],
   ["Tools", "Figma, Claude, Claude Code"],
   ["Stack", "TypeScript, React Native and Expo, Expo Router, SQLite, Zustand, Reanimated · tested with Jest and Maestro"],
@@ -60,6 +60,25 @@ const pipeline = [
 
 const doubts = ["Did I take it this morning?", "Or was that yesterday?", "Should I take another one?", "I’ll just wait and see…"];
 const rules = ["The canvas always wins.", "Never invent copy. Ask me.", "No network calls, ever.", "Every screen has a dark twin.", "Text sets the height."];
+
+// The four-color Google Play triangle for the store button, cut to a soft-cornered outline.
+function PlayMark() {
+  return <svg className="mi-store__mark" viewBox="0 0 24 26" aria-hidden="true">
+    <defs>
+      <clipPath id="mi-play-shape"><path d="M2 2.4C2 1 3.4.3 4.6 1l17.6 10.4c1.2.7 1.2 2.5 0 3.2L4.6 25C3.4 25.7 2 25 2 23.6Z" /></clipPath>
+      <linearGradient id="mi-play-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00A0FF" /><stop offset="1" stopColor="#00E3FF" /></linearGradient>
+      <linearGradient id="mi-play-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#32A071" /><stop offset="1" stopColor="#00F076" /></linearGradient>
+      <linearGradient id="mi-play-yellow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFE000" /><stop offset="1" stopColor="#FFBD00" /></linearGradient>
+      <linearGradient id="mi-play-red" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FF3A44" /><stop offset="1" stopColor="#C31162" /></linearGradient>
+    </defs>
+    <g clipPath="url(#mi-play-shape)">
+      <path d="M0 0L14 13 0 26Z" fill="url(#mi-play-blue)" />
+      <path d="M0 0H6L18 9.3 14 13Z" fill="url(#mi-play-green)" />
+      <path d="M0 26H6L18 16.7 14 13Z" fill="url(#mi-play-red)" />
+      <path d="M18 9.3L24 13 18 16.7 14 13Z" fill="url(#mi-play-yellow)" />
+    </g>
+  </svg>;
+}
 
 // An Android phone: rounded screen, a thin dark bezel and a punch-hole camera over the real screenshot.
 function Phone({ src, alt, className = "", dark = false }: { src: string; alt: string; className?: string; dark?: boolean }) {
@@ -100,7 +119,7 @@ export default function MimoPage() {
       <img className="mi-leaf mi-leaf--2" src={m("leaf-2.webp")} alt="" />
       <img className="mi-leaf mi-leaf--3" src={m("leaf-3.webp")} alt="" />
       <div className="mi-wide mi-hero__inner">
-        <p className="mi-kicker">Case study · 2026 · In development</p>
+        <p className="mi-kicker">Case study · 2026</p>
         <h1 id="mi-title"><Wordmark /></h1>
         <p className="mi-hero__tag">Taken <em>care of.</em></p>
         <p className="mi-hero__sub">A calm, private daily log for medication and vitamins, so you always know what you’ve already taken.</p>
@@ -330,8 +349,9 @@ export default function MimoPage() {
       <img className="mi-end__fly" src={m("butterfly-night.webp")} alt="" />
       <div className="mi-wide">
         <p className="mi-kicker">07 · What’s next</p>
-        <h2 id="next-title" className="mi-h1">Coming soon to Android.<br /><em>iOS soon after.</em></h2>
-        <p className="mi-big">The core is built. Next come the last features before Google Play early access, then the iPhone version.</p>
+        <h2 id="next-title" className="mi-h1">Live on Android.<br /><em>iOS soon after.</em></h2>
+        <p className="mi-big">Mimo is on Google Play. Next comes the iPhone version.</p>
+        <a className="mi-store" href="https://play.google.com/store/apps/details?id=com.rocioes.mimo" target="_blank" rel="noreferrer"><PlayMark /><span className="mi-store__text"><small>Get it on</small><b>Google Play</b></span></a>
         <dl className="mi-credits">
           <div><dt>Product, design, brand and copy</dt><dd>Rocío Espinosa</dd></div>
           <div><dt>Code, tests and reviews</dt><dd>AI agents (Claude Code), directed and approved by me</dd></div>

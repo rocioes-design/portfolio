@@ -1,0 +1,5 @@
+/* The brown of the text, kept light so the border frames the text without competing with it */
+.engraved{position:absolute;inset:0;pointer-events:none;color:var(--brown);opacity:.66}
+.engraved__rule{fill:none;stroke:currentColor;stroke-width:.6}
+.engraved__body{fill:var(--engraved-paper,#FBF7EE);stroke:currentColor;stroke-width:.62;stroke-linejoin:round}
+.engraved__line{fill:none;stroke:currentColor;stroke-width:.4;stroke-linecap:round}

@@ -7,11 +7,12 @@ export type Sketch = {
   title: string; // accessible name for the window and the embedded page
   href: string; // full-screen version
   embed: { src: string; width: number; height: number }; // the page is drawn at this size, then scaled to fit
-  wide?: boolean; // spans both columns
+  poster: string; // a still, shown until the live sketch has loaded
 };
 
 // A desktop-style window with a live, clickable sketch inside, scaled down to the window's width.
-export function SketchWindow({ sketch }: { sketch: Sketch }) {
+// Until it is `live` it shows the still, so a covered or moving page doesn't run anything.
+export function SketchWindow({ sketch, live }: { sketch: Sketch; live: boolean }) {
   const body = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
@@ -24,7 +25,7 @@ export function SketchWindow({ sketch }: { sketch: Sketch }) {
   }, [sketch.embed.width]);
 
   return (
-    <article className={`sketch-window${sketch.wide ? " sketch-window--wide" : ""}`} aria-label={sketch.title}>
+    <article className="sketch-window" aria-label={sketch.title}>
       <header className="sketch-window__bar">
         <span className="sketch-window__dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="sketch-window__file">{sketch.file}</span>
@@ -33,19 +34,26 @@ export function SketchWindow({ sketch }: { sketch: Sketch }) {
         </a>
       </header>
       <div className="sketch-window__body" ref={body} style={{ height: sketch.embed.height * scale || undefined, aspectRatio: scale ? undefined : `${sketch.embed.width} / ${sketch.embed.height}` }}>
+        <img className="sketch-window__poster" src={sketch.poster} alt="" />
         {/* On phones the scaled sketch is too small to use, so a tap opens it full screen instead */}
         <a className="sketch-window__tap" href={sketch.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" />
-        {scale > 0 && (
-          <iframe
-            src={sketch.embed.src}
-            title={sketch.title}
-            loading="lazy"
-            width={sketch.embed.width}
-            height={sketch.embed.height}
-            style={{ transform: `scale(${scale})` }}
-          />
-        )}
+        {live && scale > 0 && <LiveSketch sketch={sketch} scale={scale} />}
       </div>
     </article>
+  );
+}
+
+// Fades in over the still once it has loaded
+function LiveSketch({ sketch, scale }: { sketch: Sketch; scale: number }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <iframe
+      src={sketch.embed.src}
+      title={sketch.title}
+      width={sketch.embed.width}
+      height={sketch.embed.height}
+      onLoad={() => setLoaded(true)}
+      style={{ transform: `scale(${scale})`, opacity: loaded ? 1 : 0 }}
+    />
   );
 }

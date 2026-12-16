@@ -1,0 +1,96 @@
+/* Bits and pieces: a parcel in blue paper, and the sheet it unfolds into (see parcel.tsx) */
+.parcel{--outside:url(/media/home/parcel/outside.webp);position:absolute;inset:0;container-type:inline-size;color:var(--ink)}
+/* Full and a little rounded, like paper pulled over a box */
+.parcel__front{position:absolute;inset:0;overflow:hidden;border-radius:2.6cqw 2.9cqw 2.4cqw 2.7cqw;background:linear-gradient(rgba(255,255,255,.2),transparent 9%,transparent 84%,rgba(40,58,104,.2)),linear-gradient(90deg,rgba(255,255,255,.2),transparent 5%,transparent 93%,rgba(40,58,104,.2)),var(--outside) 0 0/100% 100%,#98AAD0;box-shadow:inset 0 .3cqw .5cqw rgba(255,255,255,.4),inset 0 -.5cqw 1cqw rgba(38,54,98,.38),inset 0 0 0 .15cqw rgba(50,68,116,.22)}
+.parcel__folds{position:absolute;width:11cqw;fill:none;stroke:#536790;stroke-width:1.5;stroke-linecap:round;opacity:.6;filter:drop-shadow(0 .25cqw 0 rgba(255,255,255,.4))}
+.parcel__folds--tl{top:0;left:0}
+.parcel__folds--tr{top:0;right:0;transform:scaleX(-1)}
+.parcel__folds--bl{bottom:0;left:0;transform:scaleY(-1)}
+.parcel__folds--br{right:0;bottom:0;transform:scale(-1)}
+/* Written on the paper with a black marker */
+.parcel__title{position:absolute;top:5cqw;left:4.2cqw;font-size:5cqw;line-height:1.9;white-space:nowrap;-webkit-text-stroke:.14cqw currentColor;transform:rotate(-2deg);transform-origin:0 50%}
+.parcel__stamp{position:absolute;top:6.4cqw;right:5cqw;width:17.5cqw;filter:drop-shadow(0 .2cqw .3cqw rgba(30,42,80,.45));transform:rotate(2deg)}
+.parcel__stamp-paper{--r:.62cqw;display:block;padding:calc(2.3*var(--r));background:linear-gradient(150deg,transparent 55%,rgba(150,120,70,.16)),#F3EAD6;-webkit-mask:radial-gradient(var(--r),#0000 96%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));mask:radial-gradient(var(--r),#0000 96%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.parcel__stamp-paper img{box-sizing:border-box;display:block;width:100%;height:auto;aspect-ratio:13/17;padding:1.2cqw;border:.22cqw solid var(--title);object-fit:contain}
+.parcel__postmark{position:absolute;top:8cqw;right:14.5cqw;width:33cqw;overflow:visible;fill:none;stroke:#26304c;stroke-width:1.7;opacity:.72;transform:rotate(2deg)}
+.parcel__postmark text{fill:#26304c;stroke:none;font-size:13.6px;letter-spacing:.4px}
+
+/* The twine goes once around each way and is tied in the middle. --tied takes it off: the bow comes
+   loose and the four runs slip away over the edges. */
+.parcel{--tied:clamp(0,(var(--lid-now) - .84)/.16,1);--lid-now:1}
+.unwrap .parcel{--lid-now:var(--lid)}
+.parcel__twine{--t:1.9cqw;position:absolute;inset:0}
+.parcel__run{position:absolute;background:url(/media/home/parcel/twine.svg) 0 50%/5.9cqw var(--t);filter:drop-shadow(0 .5cqw .35cqw rgba(38,52,94,.42))}
+.parcel__run--left,.parcel__run--right{top:calc(52% - var(--t)/2);width:calc(50% + .3cqw);height:var(--t);transform:scaleX(var(--tied))}
+.parcel__run--left{left:-.3cqw;transform-origin:0 0}
+.parcel__run--right{right:-.3cqw;transform-origin:100% 0}
+/* Turned a quarter, so the same twist runs along it */
+.parcel__run--top,.parcel__run--bottom{left:calc(50% - var(--t)/2);width:var(--t);background-image:url(/media/home/parcel/twine-v.svg);background-size:var(--t) 5.9cqw;transform:scaleY(var(--tied))}
+.parcel__run--top{top:-.3cqw;bottom:48%;transform-origin:0 0}
+.parcel__run--bottom{top:52%;bottom:-.3cqw;transform-origin:0 100%}
+.parcel__bow{position:absolute;top:calc(52% - 15.4cqw);left:calc(50% - 24.2cqw);width:44cqw;height:auto;opacity:var(--tied);transform:translateY(calc((1 - var(--tied))*3cqw)) scale(calc(.8 + .2*var(--tied)));transform-origin:55% 47%}
+
+/* In front. The parcel is the middle of the sheet; everything else hangs from its edges. --side-now and
+   --flap-now are how far along each pair of flaps is; --side and --flap ease them in and out. */
+.unwrap{--wide:min(1140px,calc(100vw - 120px));--shape:1140/740;--side-now:clamp(0,(var(--lid) - .44)/.4,1);--flap-now:clamp(0,var(--lid)/.44,1);--folded:clamp(0,var(--side-now)*1000,1);--side:calc(var(--side-now)*(.5 + var(--side-now)*(1.5 - var(--side-now))));--flap:calc(var(--flap-now)*(.5 + var(--flap-now)*(1.5 - var(--flap-now))));--inside:url(/media/home/parcel/inside.webp);position:relative;width:var(--wide);aspect-ratio:var(--shape);container-type:inline-size}
+.unwrap>.parcel{inset:25%}
+.unwrap>.parcel{pointer-events:none}
+.unwrap::before,.unwrap>.parcel::before{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:0 1px 3px rgba(50,40,30,.3),0 16px 40px rgba(60,48,30,.26);opacity:clamp(0,1 - var(--flap)*4,1)}
+.unwrap>.parcel::before{border-radius:2.6cqw;box-shadow:var(--parcel-shadow);opacity:var(--folded)}
+/* While the side flaps are closed, what they cover is only as wide as the parcel */
+.unwrap__middle,.unwrap__flap i{clip-path:inset(0 calc(var(--folded)*25%))}
+.unwrap__middle{position:absolute;top:25%;bottom:25%;width:100%;background:var(--inside) 50% 50%/100% 200%}
+.unwrap__flap{position:absolute;width:100%;height:25%;transform-style:preserve-3d}
+.unwrap__flap--top{--turn:-180deg;top:0;transform-origin:50% 100%}
+.unwrap__flap--bottom{--turn:180deg;bottom:0;transform-origin:50% 0}
+.unwrap__flap{transform:perspective(2200px) rotateX(calc(var(--turn)*var(--flap)))}
+/* The two sides of each flap: the pale inside, then the blue outside */
+.unwrap__flap i,.parcel__side>*{position:absolute;inset:0;backface-visibility:hidden}
+.unwrap__flap i:first-child{background:linear-gradient(rgba(40,52,90,calc(var(--flap)*.3)) 0 0),var(--inside) 50% 0/100% 400%}
+.unwrap__flap--bottom i:first-child{background-position:0 0,50% 100%}
+.unwrap__flap i:last-child{background:linear-gradient(rgba(40,52,90,calc((1 - var(--flap))*.5)) 0 0),var(--outside) 50% 0/100% 200%;transform:rotateX(180deg)}
+.unwrap__flap--bottom i:last-child{background-position:0 0,50% 100%}
+.unwrap{--outside:url(/media/home/parcel/outside.webp)}
+.parcel__side{position:absolute;top:0;width:50%;height:100%;opacity:var(--folded);transform-style:flat}
+.parcel__side>*{opacity:1}
+.parcel__side--left{left:-50%;--turn:180deg;transform-origin:100% 50%}
+.parcel__side--right{right:-50%;--turn:-180deg;transform-origin:0 50%}
+/* Opacity would flatten the two sides together, so each one turns by itself */
+.parcel__side>*{transform-origin:inherit}
+.parcel__side>i{background:linear-gradient(rgba(40,52,90,calc(var(--side)*.4)) 0 0),var(--outside) 0 0/200% 100%;transform:perspective(2200px) rotateY(calc(var(--turn)*var(--side)))}
+.parcel__side>div{overflow:hidden;transform:perspective(2200px) rotateY(calc(var(--turn)*var(--side) - var(--turn)))}
+.parcel__side--left>div{left:100%;right:-100%;transform-origin:0 50%}
+.parcel__side--right>div{left:-100%;right:100%;transform-origin:100% 50%}
+.parcel__side .parcel__front{width:100cqw}
+.parcel__side--right .parcel__front{left:-50cqw}
+
+/* What was inside. It lies in a heap in the middle, under the top and bottom flaps; once they stand
+   upright (--lid .22) it is over them, and every piece moves out to its place. */
+.unwrap__flap{z-index:1}
+.unwrap>.parcel{z-index:3}
+.bits{position:absolute;inset:0;z-index:calc(2*clamp(0,(.5 - var(--flap))*1000,1));color:var(--brown);opacity:clamp(0,(1 - var(--flap))*1000,1)}
+.bits__title{position:absolute;top:4.2%;left:4.6%;margin:0;color:var(--ink);font-size:3.5cqw;font-weight:400;line-height:1.9;white-space:nowrap;-webkit-text-stroke:.07cqw currentColor;transform:rotate(-2deg);transform-origin:0 50%;opacity:clamp(0,(.05 - var(--lid))/.05,1)}
+.bit{--u:calc(100cqw/1140);--go:clamp(0,(.3 - var(--lid) - var(--i)*.008)/.2,1);--in:calc(1 - var(--go)*var(--go)*(3 - 2*var(--go)));position:absolute;top:calc(var(--y)*var(--u));left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));margin:0;filter:drop-shadow(0 8px 12px rgba(34,44,80,.2)) drop-shadow(0 1px 2px rgba(34,44,80,.2));translate:calc((570 - var(--x) - var(--w)/2)*var(--u)*.66*var(--in)) calc((370 - var(--y) - var(--w)*.6)*var(--u)*.8*var(--in));scale:calc(1 - .36*var(--in));transform:rotate(var(--tilt));transition:transform var(--dur-moderate) var(--ease)}
+.bit img{display:block;width:100%;height:auto;object-fit:cover}
+.bit--stamp img{aspect-ratio:200/262;object-position:50% 30%}
+.bit--landscape img{aspect-ratio:250/172}
+.bit--book img{aspect-ratio:168/259}
+.bit .about-stamp__paper{--r:.44cqw}
+.bit figcaption{padding:.9cqw 0 .35cqw;font-size:max(10px,1.3cqw);line-height:1.2;text-align:center}
+.bit--sticker{filter:none;pointer-events:none}
+@media(hover:hover){.bit:hover{z-index:1;transform:translateY(-6px) rotate(0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.bit{transition:none}}
+
+@media(max-width:900px){.unwrap{--wide:calc(100vw - 40px)}}
+@media(max-width:700px){
+.unwrap{--wide:calc(100vw - 24px);--shape:360/640}
+/* Low enough to stay under the photo in the pile, where there is no room to read it */
+.parcel__title{top:58cqw;left:7cqw;font-size:9.5cqw}
+.parcel__stamp{top:8cqw;right:6cqw;width:25cqw}
+.parcel__postmark{top:10cqw;right:20cqw;width:50cqw}
+.bits__title{top:1.4%;left:5%;font-size:6.6cqw;-webkit-text-stroke-width:.13cqw}
+.bit{--u:calc(100cqw/360);top:calc(var(--py)*var(--u));left:calc(var(--px)*var(--u));width:calc(var(--pw)*var(--u));translate:calc((180 - var(--px) - var(--pw)/2)*var(--u)*.7*var(--in)) calc((320 - var(--py) - var(--pw)*.6)*var(--u)*.66*var(--in))}
+.bit .about-stamp__paper{--r:.9cqw}
+.bit figcaption{padding:1.6cqw 0 .6cqw;font-size:max(9.5px,2.7cqw)}
+}
+.about-doodle{display:block;width:100%;height:auto}
