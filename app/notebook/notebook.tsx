@@ -103,7 +103,7 @@ export function Notebook({ title, leather, grid, intro, entries: projects, still
             <>
               <h1 className={`notebook__title ${prata.className}`}>{title}</h1>
               <p className="notebook__intro">{intro}</p>
-              <nav aria-label="Contents"><ol className="notebook__contents">
+              <nav aria-label="Contents"><ol className="notebook__contents" data-long={projects.length > 8 || undefined}>
                 {projects.map((entry, i) => (
                   <li key={entry.title}><button type="button" onClick={() => open(i + 1)}>
                     <span>{entry.title}</span><i aria-hidden="true" /><span><span className="notebook__sr">page </span>{i + 2}</span>
@@ -130,7 +130,7 @@ export function Notebook({ title, leather, grid, intro, entries: projects, still
   };
 
   return (
-    <div className="notebook" ref={root} data-leather={leather} data-grid={grid || undefined} data-side={page % 2 ? "right" : "left"} data-turning={!!turn || undefined} onKeyDown={onKeyDown} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div className="notebook" ref={root} data-leather={leather} data-grid={grid || undefined} data-side={page % 2 ? "right" : "left"} data-turning={!!turn || undefined} onKeyDown={onKeyDown} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ "--tabs": Math.max(5, spreads) } as CSSProperties}>
       <div className="notebook__binder">
         <div className="notebook__cover notebook__cover--left" aria-hidden="true" />
         <div className="notebook__cover notebook__cover--right" aria-hidden="true" />

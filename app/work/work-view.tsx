@@ -18,7 +18,7 @@ const DAYWELL_CLIPS = [
   { src: "/media/daywell/bulk.mp4", label: "Bulk approve", alt: "Daywell prototype: a manager approving three requests at once" },
 ];
 
-// Newest first. Set `hidden: true` to take a project out of the notebook without deleting it.
+// In the order Rocío chose. Set `hidden: true` to take a project out of the notebook without deleting it.
 const projects: Entry[] = [
   {
     title: "Mimo",
@@ -29,6 +29,29 @@ const projects: Entry[] = [
       { type: "image", src: "/media/work/mimo-2.webp", alt: "Mimo reminder: A moment for your evening medication, with a round Taken stamp" },
       { type: "image", src: "/media/work/mimo-3.webp", alt: "Mimo History calendar with a butterfly on each day, and My list with medication and vitamins" },
       { type: "image", src: "/media/work/mimo-4.webp", alt: "Mimo Today in dark mode next to Settings, with reminders, theme and encrypted backup" },
+    ],
+  },
+  {
+    title: "Whether",
+    description: "What to wear, whatever the weather. A phone app that turns the forecast into one clear answer for the whole day.",
+    link: { href: "/whether", label: "Read the case study" },
+    media: [
+      { type: "image", src: "/media/work/whether-1.webp", alt: "Whether Today screens for rain, sun and a cold night, with Drip the raindrop mascot" },
+      { type: "image", src: "/media/work/whether-2.webp", alt: "Whether onboarding: how you feel the cold, the welcome screen and all set" },
+      { type: "image", src: "/media/work/whether-3.webp", alt: "Whether heading out sheet and the Today screen while you’re out" },
+      { type: "image", src: "/media/work/whether-4.webp", alt: "Whether trip to Madrid: typical weather, an early forecast and the real forecast" },
+      { type: "image", src: "/media/work/whether-5.webp", alt: "Whether home-screen widgets and the app icon in light and dark" },
+    ],
+  },
+  {
+    title: "Honey Studio",
+    description: "I designed and built the website for Honey Studio, an independent product design studio, in English and Spanish.",
+    link: { href: "https://honeystudio.com.ar/", label: "Visit the site", external: true },
+    media: [
+      { type: "image", src: "/media/work/honey-1.webp", alt: "Honey Studio home page: Thoughtful digital experiences, made for people, with a Start a project button" },
+      { type: "image", src: "/media/work/honey-2.webp", alt: "Honey Studio services: app design and build, website design and build, and UX audits, each with a small interface illustration" },
+      { type: "image", src: "/media/work/honey-3.webp", alt: "Honey Studio process: five illustrated steps, from getting to know you to launch" },
+      { type: "image", src: "/media/work/honey-4.webp", alt: "Honey Studio approach: Human ideas. Thoughtful design. AI as a tool, not a shortcut" },
     ],
   },
   {
@@ -45,18 +68,6 @@ const projects: Entry[] = [
     },
   },
   {
-    title: "Whether",
-    description: "What to wear, whatever the weather. A phone app that turns the forecast into one clear answer for the whole day.",
-    link: { href: "/whether", label: "Read the case study" },
-    media: [
-      { type: "image", src: "/media/work/whether-1.webp", alt: "Whether Today screens for rain, sun and a cold night, with Drip the raindrop mascot" },
-      { type: "image", src: "/media/work/whether-2.webp", alt: "Whether onboarding: how you feel the cold, the welcome screen and all set" },
-      { type: "image", src: "/media/work/whether-3.webp", alt: "Whether heading out sheet and the Today screen while you’re out" },
-      { type: "image", src: "/media/work/whether-4.webp", alt: "Whether trip to Madrid: typical weather, an early forecast and the real forecast" },
-      { type: "image", src: "/media/work/whether-5.webp", alt: "Whether home-screen widgets and the app icon in light and dark" },
-    ],
-  },
-  {
     title: "Loopline",
     description: "Turning schedule input into downtime data you can trust. A concept for recycling operations managers.",
     link: { href: "/loopline", label: "Read the case study" },
@@ -68,24 +79,10 @@ const projects: Entry[] = [
     ],
   },
   {
-    title: "The Game Shelf",
-    description: "",
-    link: { href: "https://thegameshelf.vercel.app/", label: "Visit the site", external: true },
-    media: [{ type: "video", src: "/media/work/the-game-shelf.mp4", alt: "Screen recording of The Game Shelf website" }],
-    aspectRatio: "1918 / 910",
-    hidden: true, // Rocío is still working on it; remove this line to publish again.
-  },
-  {
     title: "Subsure",
     description: "All your subscriptions, in one view. A mobile-first concept that helps people manage recurring payments in one place.",
     link: { href: "/casestudy", label: "Read the case study" },
     media: [{ type: "image", src: "/media/folder/subsure.png", alt: "Subsure welcome screen: all your subscriptions, in one view" }],
-  },
-  {
-    title: "My digital library",
-    description: "A personal library with a genre filter and a grid of book covers.",
-    link: { href: "https://my-digital-library.framer.website/", label: "Visit the site", external: true },
-    media: [{ type: "image", src: "/media/work/my-digital-library.webp", alt: "My digital library: a personal library with a genre filter and a grid of book covers" }],
   },
   {
     title: "Design System",
@@ -97,6 +94,21 @@ const projects: Entry[] = [
     ],
   },
   {
+    title: "The Game Shelf",
+    description: "",
+    link: { href: "https://thegameshelf.vercel.app/", label: "Visit the site", external: true },
+    media: [{ type: "video", src: "/media/work/the-game-shelf.mp4", alt: "Screen recording of The Game Shelf website" }],
+    aspectRatio: "1918 / 910",
+    hidden: true, // Rocío is still working on it; remove this line to publish again.
+  },
+  {
+    title: "My digital library",
+    description: "A personal library with a genre filter and a grid of book covers.",
+    link: { href: "https://my-digital-library.framer.website/", label: "Visit the site", external: true },
+    media: [{ type: "image", src: "/media/work/my-digital-library.webp", alt: "My digital library: a personal library with a genre filter and a grid of book covers" }],
+    hidden: true, // Replaced by Honey Studio. Remove this line to show it again.
+  },
+  {
     title: "Seed catalogs, 1880–1930",
     description: "A browsable wall of American seed catalog covers from 1880 to 1930.",
     link: { href: "/seeds", label: "Browse the collection" },
@@ -105,6 +117,7 @@ const projects: Entry[] = [
       { type: "image", src: "/media/work/seeds-2.webp", alt: "The wall of seed catalog covers with the 1918 Yokohama Nursery catalogue open in a side panel" },
       { type: "image", src: "/media/work/seeds-3.webp", alt: "The full scan of the 1918 Yokohama Nursery catalogue cover, with pink double cherry blossoms" },
     ],
+    hidden: true,
   },
   {
     title: "Deel redesign",
@@ -114,6 +127,7 @@ const projects: Entry[] = [
       { type: "image", src: "/media/work/deel-1.png", alt: "Deel dashboard redesign with balance, withdrawals and contracts" },
       { type: "image", src: "/media/work/deel-2.png", alt: "Another screen from the Deel redesign" },
     ],
+    hidden: true,
   },
 ];
 

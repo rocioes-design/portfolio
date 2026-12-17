@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { EngravedBorder } from "../components/ui/engraved-border";
 import { Paperclip } from "./about/paperclip";
@@ -57,6 +57,7 @@ type DeskState = {
 
 export function Desk({ views }: { views: Views }) {
   const pathname = usePathname();
+  const router = useRouter();
   const view = PAGES.find((page) => pathname === `/${page.id}`)?.id ?? null;
   const [desk, setDesk] = useState<DeskState>({ view, shown: view, leaving: null, phase: view ? "open" : "home" });
   if (desk.view !== view) {
@@ -203,6 +204,23 @@ export function Desk({ views }: { views: Views }) {
     if (phase === "open" && before.phase === "opening") back.current?.focus({ preventScroll: true });
     if (phase === "home" && before.phase === "closing") pile.current?.querySelector<HTMLElement>(`a[href="/${before.shown}"]:not([tabindex])`)?.focus({ preventScroll: true });
   }, [phase, shown]);
+
+  // Clicking beside the thing in front puts it back, like the Back tab does. The rest of the pile has links
+  // of its own. A press that starts inside and ends outside (selecting text) doesn't count.
+  useEffect(() => {
+    if (phase !== "open") return;
+    let pressedOutside = false;
+    const outside = (target: EventTarget | null) => target instanceof Element && target.isConnected
+      && !target.closest('.desk__thing, .open-sheet, .desk[data-front="paper"] .paper--photo, a, button, dialog');
+    const onDown = (e: PointerEvent) => { pressedOutside = outside(e.target); };
+    const onClick = (e: MouseEvent) => { if (pressedOutside && outside(e.target)) router.push("/", { scroll: false }); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("click", onClick);
+    };
+  }, [phase, router]);
 
   // Clicking anything in the pile brings it to the front. On the home page the links on the main sheet
   // already do that for keyboards and screen readers, so there it is mouse-only, except for the parcel.
