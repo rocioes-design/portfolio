@@ -48,7 +48,7 @@ const projects: Entry[] = [
     description: "I designed and built the website for Honey Studio, an independent product design studio, in English and Spanish.",
     link: { href: "https://honeystudio.com.ar/", label: "Visit the site", external: true },
     media: [
-      { type: "image", src: "/media/work/honey-1.webp", alt: "Honey Studio home page: Thoughtful digital experiences, made for people, with a Start a project button" },
+      { type: "image", src: "/media/work/honey-1.webp", alt: "Honey Studio home page: Thoughtful digital experiences, made for people, over a honeycomb pattern that glows purple under the cursor, with a Start a project button" },
       { type: "image", src: "/media/work/honey-2.webp", alt: "Honey Studio services: app design and build, website design and build, and UX audits, each with a small interface illustration" },
       { type: "image", src: "/media/work/honey-3.webp", alt: "Honey Studio process: five illustrated steps, from getting to know you to launch" },
       { type: "image", src: "/media/work/honey-4.webp", alt: "Honey Studio approach: Human ideas. Thoughtful design. AI as a tool, not a shortcut" },
